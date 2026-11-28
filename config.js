@@ -195,9 +195,9 @@ const CONFIG = {
 
 const TRANSLATIONS = {
   en: {
-    'meta.title':       'Emma\'s Lab | Roly-Poly Doll Candle & Sculptural Plaster Candles — Switzerland',
-    'meta.description': 'Handmade sculptural plaster candle figurines from Switzerland. Roly-poly doll candle on winter offer — CHF 39 instead of 49. Unique shaped candles of frogs, carousels & more. Creative plaster painting kits for kids. Artisan fragrances, hand-painted. Order online — shipped across Switzerland.',
-    'meta.keywords':    'Christmas candle Switzerland, Christmas gift Switzerland, roly-poly doll candle, winter candle gift, sculptural plaster candle Switzerland, plaster candle figurine, handmade candle gift Switzerland, unique candle Switzerland, painting kit kids Switzerland, creative gift Switzerland',
+    'meta.title':       'Handmade Scented Candles from Switzerland | Emma\'s Lab',
+    'meta.description': 'Handmade scented candles from Switzerland: hand-painted figure candles like the Nutcracker Mouse King, Christmas bauble and frog. Christmas gifts and plaster painting kits.',
+    'meta.keywords':    'handmade candles Switzerland, scented candle, candles Switzerland, Christmas candle gift, nutcracker candle, figure candle, Secret Santa gift, plaster painting kit',
     'nav.shop':     'Shop',
     'nav.about':    'About',
     'nav.contact':  'Contact',
@@ -311,9 +311,9 @@ const TRANSLATIONS = {
   },
 
   fr: {
-    'meta.title':       'Emma\'s Lab | Bougie Culbuto & Bougies Figurines en Plâtre — Suisse',
-    'meta.description': 'Figurines-bougies sculptées en plâtre faites main depuis la Suisse. Bougie culbuto en offre d\'hiver — CHF 39 au lieu de 49. Grenouilles, carrousels & plus. Kits de peinture pour enfants. Parfums artisanaux, peintes à la main. Livraison en Suisse.',
-    'meta.keywords':    'bougie Noël Suisse, cadeau Noël Suisse, bougie culbuto, cadeau bougie hiver, bougie figurine plâtre Suisse, bougie sculptée plâtre, bougie fait main Suisse, cadeau bougie Suisse, kit peinture plâtre enfants, cadeau créatif Suisse',
+    'meta.title':       'Bougies artisanales suisses – bougies parfumées | Emma\'s Lab',
+    'meta.description': 'Bougies artisanales faites main en Suisse : bougies parfumées en forme de figurines peintes à la main. Idée cadeau de Noël. Figurines en plâtre à peindre pour enfants.',
+    'meta.keywords':    'bougie artisanale suisse, bougie parfumée suisse, bougie artisanale, bougie parfumée, bougie noël, cadeau noël, figurine plâtre à peindre',
     'nav.shop':     'Boutique',
     'nav.about':    'À propos',
     'nav.contact':  'Contact',
@@ -427,9 +427,9 @@ const TRANSLATIONS = {
   },
 
   de: {
-    'meta.title':       'Emma\'s Lab | Stehaufmännchen-Kerze & Gips-Kerzen Figuren — Schweiz',
-    'meta.description': 'Handgemachte Gips-Kerzen-Figuren aus der Schweiz. Stehaufmännchen-Kerze im Winterangebot — CHF 39 statt 49. Einzigartige Kerzen als Frösche, Karussells & mehr. Gips-Mal-Sets für Kinder. Handgemalt, einzigartige Düfte. Jetzt bestellen — Lieferung in der Schweiz.',
-    'meta.keywords':    'Weihnachtskerze Schweiz, Weihnachtsgeschenk Schweiz, Stehaufmännchen Kerze, Kerze Wintergeschenk, Gipskerze Figur Schweiz, handgemachte Kerze Schweiz, Kerze Geschenk Schweiz, Gips Mal-Set Kinder, kreatives Geschenk Schweiz',
+    'meta.title':       'Handgemachte Kerzen aus der Schweiz – Duftkerzen & Geschenke | Emma\'s Lab',
+    'meta.description': 'Handgemachte Duftkerzen aus der Schweiz: handbemalte Figuren-Kerzen wie Nussknacker-Mäusekönig, Weihnachtskugel und Frosch. Kerzen als Weihnachts- und Wichtelgeschenk. Gipsfiguren zum Bemalen.',
+    'meta.keywords':    'handgemachte Kerzen Schweiz, Kerzen Schweiz, Kerzen kaufen Schweiz, Duftkerze, Kerzen Geschenk, Weihnachtskerzen, Wichtelgeschenk, Nussknacker Kerze, Gipsfiguren bemalen',
     'nav.shop':     'Shop',
     'nav.about':    'Über uns',
     'nav.contact':  'Kontakt',
@@ -543,9 +543,9 @@ const TRANSLATIONS = {
   },
 
   ru: {
-    'meta.title':       'Emma\'s Lab | Свеча «Неваляшка» & Гипсовые свечи-фигурки — Швейцария',
-    'meta.description': 'Авторские гипсовые свечи-фигурки ручной работы из Швейцарии. Свеча «Неваляшка» по зимнему предложению — CHF 39 вместо 49. Лягушки, карусели и другие. Наборы для раскрашивания гипсовых фигурок для детей. Уникальные ароматы, ручная роспись. Заказ онлайн — доставка по Швейцарии.',
-    'meta.keywords':    'рождественская свеча Швейцария, подарок на Рождество Швейцария, свеча неваляшка, зимний подарок свеча, гипсовые свечи фигурки Швейцария, свечи из гипса ручной работы, авторские свечи Швейцария, подарок свеча Швейцария, набор для рисования гипс дети, творческий подарок Швейцария',
+    'meta.title':       'Свечи ручной работы из Швейцарии | Emma\'s Lab',
+    'meta.description': 'Ароматические свечи ручной работы из Швейцарии: расписные свечи-фигурки, Мышиный король, ёлочный шар, лягушка. Подарки на Рождество и наборы для росписи гипса.',
+    'meta.keywords':    'свечи ручной работы Швейцария, ароматическая свеча, свеча в подарок, рождественская свеча, свеча Щелкунчик, наборы для росписи гипса',
     'nav.shop':     'Магазин',
     'nav.about':    'О нас',
     'nav.contact':  'Контакт',
