@@ -37,13 +37,8 @@
   <meta id="tw-desc"  name="twitter:description" content="Sculptural handmade candles and plaster painting kits — unique Swiss gifts.">
   <meta id="tw-image" name="twitter:image"       content="https://emmas-lab.ch/images/site/og-share-2026b.jpg">
 
-  <!-- hreflang (URLs set by JS from CONFIG.siteUrl) -->
-  <link id="hl-en" rel="alternate" hreflang="en"        href="">
-  <link id="hl-fr" rel="alternate" hreflang="fr"        href="">
-  <link id="hl-de" rel="alternate" hreflang="de"        href="">
-  <link id="hl-ru" rel="alternate" hreflang="ru"        href="">
-  <link id="hl-xd" rel="alternate" hreflang="x-default" href="">
-  <link id="canonical" rel="canonical" href="">
+  <!-- canonical + hreflang are created by applyPageMeta() in JS (per language / per product).
+       No empty static tags: an empty href means "this URL" and would contradict the JS values. -->
 
   <!-- Structured data (populated by JS) -->
   <script type="application/ld+json" id="json-ld"></script>
@@ -1609,7 +1604,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261122b"></script>
+<script src="config.js?v=20261128a"></script>
 <script src="products.js?v=20261104a"></script>
 <script src="analytics.js?v=20261103a"></script>
 <script>
@@ -1692,18 +1687,11 @@
     const directEmail = document.getElementById('ct-direct-email');
     if (directEmail) directEmail.textContent = CONFIG.contactEmail;
 
-    // SEO meta tags
-    const title = t('meta.title');
-    const desc  = t('meta.description');
-    document.getElementById('page-title').textContent = title;
-    document.getElementById('meta-desc').setAttribute('content', desc);
+    // SEO meta (title, description, canonical, hreflang, OG) — single owner: applyPageMeta()
     document.getElementById('meta-keywords').setAttribute('content', t('meta.keywords'));
-    document.getElementById('og-title').setAttribute('content', title);
-    document.getElementById('og-desc').setAttribute('content', desc);
-    document.getElementById('tw-title').setAttribute('content', title);
-    document.getElementById('tw-desc').setAttribute('content', desc);
     const ogLocaleMap = { en: 'en_US', fr: 'fr_CH', de: 'de_CH', ru: 'ru_RU' };
     document.getElementById('og-locale').setAttribute('content', ogLocaleMap[lang] || 'en_US');
+    applyPageMeta(pdOpenId && PRODUCTS.find(x => x.id === pdOpenId));
 
     // Re-render
     renderCategoryNav();
@@ -1875,13 +1863,71 @@
   let pdImgIndex  = 0;
   let pdQty       = 1;
   let pdScent     = null;
+  var pdOpenId    = null; // id of the product whose modal is OPEN (pdProductId stays set after close)
 
   function isVideo(src) { return /\.mp4$/i.test(src); }
+
+  /* ── SEO URLs + page meta ────────────────────────────────────────────
+     One URL form everywhere (canonical, hreflang, JSON-LD, sitemap.xml):
+       page:    /            (en)   /?lang=de|fr|ru
+       product: /?product=<id> (en) /?product=<id>&lang=de|fr|ru
+     Built only from CONFIG.siteUrl, product ids and the language whitelist,
+     never from location.search, so stray URL params never become canonical.
+     scripts/gen-sitemap.mjs uses the same form — keep them in sync. */
+  const SEO_LANGS = ['en', 'fr', 'de', 'ru'];
+  function seoUrl(lang, productId) {
+    const q = [];
+    if (productId) q.push('product=' + encodeURIComponent(productId));
+    if (lang && lang !== 'en') q.push('lang=' + lang);
+    return CONFIG.siteUrl + '/' + (q.length ? '?' + q.join('&') : '');
+  }
+  function setHeadLink(id, attrs) {
+    let el = document.getElementById(id);
+    if (!el) { el = document.createElement('link'); el.id = id; document.head.appendChild(el); }
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+  }
+  // First ~160 chars of a description, one line, cut at a word boundary
+  function metaSnippet(text) {
+    const s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= 160) return s;
+    return s.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  }
+  // Sets title, description, canonical, hreflang and OG/Twitter tags for the
+  // home page (product = null) or for one product, in currentLang.
+  function applyPageMeta(product) {
+    const id = product ? product.id : null;
+    let title, desc, image = CONFIG.seo.ogImage;
+    if (product) {
+      const tr = product.translations[currentLang] || product.translations.en;
+      title = tr.name + " | Emma's Lab";
+      desc  = metaSnippet(tr.description);
+      const img = (product.images || [product.image]).find(s => s && !isVideo(s));
+      if (img) image = CONFIG.siteUrl + '/' + img;
+    } else {
+      title = t('meta.title');
+      desc  = t('meta.description');
+    }
+    const url = seoUrl(currentLang, id);
+    document.getElementById('page-title').textContent = title;
+    document.getElementById('meta-desc').setAttribute('content', desc);
+    document.getElementById('og-title').setAttribute('content', title);
+    document.getElementById('og-desc').setAttribute('content', desc);
+    document.getElementById('og-url').setAttribute('content', url);
+    document.getElementById('og-image').setAttribute('content', image);
+    document.getElementById('tw-title').setAttribute('content', title);
+    document.getElementById('tw-desc').setAttribute('content', desc);
+    document.getElementById('tw-image').setAttribute('content', image);
+    setHeadLink('canonical', { rel: 'canonical', href: url });
+    SEO_LANGS.forEach(l => setHeadLink('hl-' + l, { rel: 'alternate', hreflang: l, href: seoUrl(l, id) }));
+    setHeadLink('hl-xd', { rel: 'alternate', hreflang: 'x-default', href: seoUrl('en', id) });
+  }
 
   function openProduct(id) {
     const p  = PRODUCTS.find(x => x.id === id);
     if (!p) return;
     trackViewContent(p);
+    pdOpenId = id;
+    applyPageMeta(p);
     const tr = p.translations[currentLang] || p.translations.en;
     pdProductId = id;
     pdImgIndex  = 0;
@@ -1999,6 +2045,8 @@
   }
 
   function closeProduct() {
+    pdOpenId = null;
+    applyPageMeta(null);
     document.getElementById('product-modal').style.display = 'none';
     document.body.style.overflow = '';
     document.getElementById('pd-img-track').querySelectorAll('video').forEach(v => v.pause());
@@ -2487,18 +2535,10 @@
   const CART_KEY = 'ecl_cart_v1';
 
   /* ── SEO: hreflang + canonical + Schema.org ────────────────────────────── */
+  // JSON-LD structured data (the only writer of #json-ld). Canonical/hreflang: applyPageMeta().
   function injectSEO() {
     const base = CONFIG.siteUrl;
-    ['en','fr','de','ru'].forEach(lang => {
-      const el = document.getElementById('hl-' + lang);
-      if (el) el.href = base + '/';
-    });
-    const xd = document.getElementById('hl-xd');
-    if (xd) xd.href = base + '/';
-    const can = document.getElementById('canonical');
-    if (can) can.href = base + '/';
-
-    const candles = PRODUCTS.filter(p => p.category === 'candle' && !p.hidden);
+    const listed = PRODUCTS.filter(p => !p.hidden && p.price !== null);
     // Keep in sync with 'shipping.ch' in config.js, terms.html §5 and the "Shipping & Delivery" part of returns.html (4 languages)
     const shippingDetails = {
       '@type': 'OfferShippingDetails',
@@ -2544,11 +2584,13 @@
           priceRange: 'CHF 8–59',
           sameAs: ['https://www.instagram.com/' + CONFIG.instagram, CONFIG.etsy],
         },
-        ...candles.map(p => {
+        ...listed.map(p => {
           const tr   = p.translations.en;
-          const imgs = p.images.filter(i => !i.endsWith('.mp4')).map(i => base + '/' + i);
+          const imgs = (p.images || [p.image]).filter(i => i && !i.endsWith('.mp4')).map(i => base + '/' + i);
           return {
             '@type': 'Product',
+            '@id': seoUrl('en', p.id) + '#product',
+            url: seoUrl('en', p.id),
             name: tr.name,
             description: (tr.description || '').split('\n')[0].slice(0, 300),
             image: imgs,
@@ -2558,7 +2600,7 @@
               price: p.price,
               priceCurrency: 'CHF',
               availability: 'https://schema.org/InStock',
-              url: base + '/#shop',
+              url: seoUrl('en', p.id),
               seller: { '@type': 'Organization', name: CONFIG.siteName },
               shippingDetails,
               hasMerchantReturnPolicy: returnPolicy,
@@ -2599,73 +2641,6 @@
   document.getElementById('contact-wa-link').href           = `https://wa.me/${CONFIG.whatsapp}`;
   document.getElementById('contact-wa-val').textContent     = CONFIG.phone;
 
-  // SEO — canonical, hreflang, og:url, og:image, twitter:image
-  const pageUrl = CONFIG.siteUrl + '/';
-  document.getElementById('canonical').href = CONFIG.siteUrl;
-  document.getElementById('hl-en').href     = pageUrl + '?lang=en';
-  document.getElementById('hl-fr').href     = pageUrl + '?lang=fr';
-  document.getElementById('hl-de').href     = pageUrl + '?lang=de';
-  document.getElementById('hl-ru').href     = pageUrl + '?lang=ru';
-  document.getElementById('hl-xd').href     = CONFIG.siteUrl;
-  document.getElementById('og-url').setAttribute('content', CONFIG.siteUrl);
-  document.getElementById('og-image').setAttribute('content', CONFIG.seo.ogImage);
-  document.getElementById('tw-image').setAttribute('content', CONFIG.seo.ogImage);
-
-  // JSON-LD structured data
-  (function buildJsonLd() {
-    const productList = visibleProducts().filter(p => p.price !== null).map((p, i) => {
-      const tr = p.translations.en;
-      const imgSrc = p.images ? p.images.find(s => !/\.mp4$/i.test(s)) : p.image;
-      return {
-        '@type':    'ListItem',
-        position:   i + 1,
-        item: {
-          '@type':       'Product',
-          name:          tr.name,
-          description:   tr.description || '',
-          image:         CONFIG.siteUrl + '/' + imgSrc,
-          brand:         { '@type': 'Brand', name: "Emma's Lab" },
-          offers: {
-            '@type':        'Offer',
-            priceCurrency:  CONFIG.currency,
-            price:          p.price.toFixed(2),
-            availability:   'https://schema.org/InStock',
-            url:            CONFIG.siteUrl,
-          },
-        },
-      };
-    });
-
-    const ld = [
-      {
-        '@context': 'https://schema.org',
-        '@type':    'Organization',
-        name:       CONFIG.siteName,
-        url:        CONFIG.siteUrl,
-        contactPoint: {
-          '@type':     'ContactPoint',
-          telephone:   CONFIG.phone,
-          email:       CONFIG.contactEmail,
-          contactType: 'customer service',
-        },
-        sameAs: [
-          `https://www.instagram.com/${CONFIG.instagram}`,
-          CONFIG.etsy,
-          `https://wa.me/${CONFIG.whatsapp}`,
-        ],
-      },
-      {
-        '@context':     'https://schema.org',
-        '@type':        'ItemList',
-        name:           "Emma's Lab – Product Catalog",
-        url:            pageUrl,
-        numberOfItems:  productList.length,
-        itemListElement: productList,
-      },
-    ];
-
-    document.getElementById('json-ld').textContent = JSON.stringify(ld);
-  })();
 
   loadCart();
   updateCartBadge();
