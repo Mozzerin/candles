@@ -809,6 +809,7 @@ GOOD TO KNOW
 • Top part lifts off as a lid
 • Soy wax candle, scent of your choice (see below)
 • Size: approx. 12 × 8 cm
+• Soy wax: 70 g, burn time approx. 14 hours
 • Every piece is one of a kind, small variations are part of its charm`,
       },
       fr: {
@@ -824,6 +825,7 @@ BON À SAVOIR
 • La partie supérieure s'enlève comme un couvercle
 • Bougie en cire de soja, parfum au choix (voir ci-dessous)
 • Taille : env. 12 × 8 cm
+• Cire de soja : 70 g, durée de combustion env. 14 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
       de: {
@@ -839,6 +841,7 @@ GUT ZU WISSEN
 • Oberer Teil als abnehmbarer Deckel
 • Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
 • Grösse: ca. 12 × 8 cm
+• Sojawachs: 70 g, Brenndauer ca. 14 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
       ru: {
@@ -854,6 +857,7 @@ GUT ZU WISSEN
 • Верхняя часть снимается как крышка
 • Свеча из соевого воска, аромат на выбор (см. ниже)
 • Размер: ок. 12 × 8 см
+• Соевый воск: 70 г, время горения около 14 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
     },
@@ -1026,7 +1030,7 @@ GUT ZU WISSEN
       'images/products/candles/scenes/carousel-size.webp',
       'images/products/candles/carousel5.mp4',
     ],
-    price:         39.00,
+    price:         49.00,
     originalPrice: null,
     onSale:        false,
     size: '≈ 10 × 12 cm',
@@ -1045,6 +1049,7 @@ GOOD TO KNOW
 • Colours: silver, red, gold
 • Soy wax candle, scent of your choice (see below)
 • Size: approx. 10 × 12 cm
+• Soy wax: 153 g, burn time approx. 30 hours
 • Every piece is one of a kind, small variations are part of its charm`,
       },
       fr: {
@@ -1061,6 +1066,7 @@ BON À SAVOIR
 • Couleurs : argent, rouge, or
 • Bougie en cire de soja, parfum au choix (voir ci-dessous)
 • Taille : env. 10 × 12 cm
+• Cire de soja : 153 g, durée de combustion env. 30 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
       de: {
@@ -1077,6 +1083,7 @@ GUT ZU WISSEN
 • Farben: Silber, Rot, Gold
 • Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
 • Grösse: ca. 10 × 12 cm
+• Sojawachs: 153 g, Brenndauer ca. 30 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
       ru: {
@@ -1093,6 +1100,7 @@ GUT ZU WISSEN
 • Цвета: серебряный, красный, золотой
 • Свеча из соевого воска, аромат на выбор (см. ниже)
 • Размер: ок. 10 × 12 см
+• Соевый воск: 153 г, время горения около 30 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
     },
@@ -1128,6 +1136,7 @@ GOOD TO KNOW
 • Colours: blue, gold
 • Soy wax candle, scent of your choice (see below)
 • Size: approx. 7 × 8 cm
+• Soy wax: 40 g, burn time approx. 8 hours
 • Every piece is one of a kind, small variations are part of its charm`,
       },
       fr: {
@@ -1144,6 +1153,7 @@ BON À SAVOIR
 • Couleurs : bleu, or
 • Bougie en cire de soja, parfum au choix (voir ci-dessous)
 • Taille : env. 7 × 8 cm
+• Cire de soja : 40 g, durée de combustion env. 8 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
       de: {
@@ -1160,6 +1170,7 @@ GUT ZU WISSEN
 • Farben: Blau, Gold
 • Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
 • Grösse: ca. 7 × 8 cm
+• Sojawachs: 40 g, Brenndauer ca. 8 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
       ru: {
@@ -1176,6 +1187,7 @@ GUT ZU WISSEN
 • Цвета: синий, золотой
 • Свеча из соевого воска, аромат на выбор (см. ниже)
 • Размер: ок. 7 × 8 см
+• Соевый воск: 40 г, время горения около 8 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
     },
@@ -1190,7 +1202,7 @@ GUT ZU WISSEN
       'images/products/candles/scenes/mouse-king-size-b.webp',
       'images/products/candles/mouse_king4.mp4',
     ],
-    price:         59.00,
+    price:         65.00,
     originalPrice: null,
     onSale:        false,
     size: '≈ 15 × 20 cm',
@@ -1208,6 +1220,7 @@ GOOD TO KNOW
 • Top part lifts off as a lid
 • Soy wax candle, scent of your choice (see below)
 • Size: approx. 15 × 20 cm
+• Soy wax: 120 g, burn time approx. 24 hours
 • Every piece is one of a kind, small variations are part of its charm`,
       },
       fr: {
@@ -1223,6 +1236,7 @@ BON À SAVOIR
 • La partie supérieure s'enlève comme un couvercle
 • Bougie en cire de soja, parfum au choix (voir ci-dessous)
 • Taille : env. 15 × 20 cm
+• Cire de soja : 120 g, durée de combustion env. 24 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
       de: {
@@ -1238,6 +1252,7 @@ GUT ZU WISSEN
 • Oberer Teil als abnehmbarer Deckel
 • Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
 • Grösse: ca. 15 × 20 cm
+• Sojawachs: 120 g, Brenndauer ca. 24 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
       ru: {
@@ -1253,6 +1268,7 @@ GUT ZU WISSEN
 • Верхняя часть снимается как крышка
 • Свеча из соевого воска, аромат на выбор (см. ниже)
 • Размер: ок. 15 × 20 см
+• Соевый воск: 120 г, время горения около 24 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
     },
@@ -1267,7 +1283,7 @@ GUT ZU WISSEN
       'images/products/candles/scenes/nevalyashka-size.webp',
     ],
     price:         39.00,
-    originalPrice: 49.00,
+    originalPrice: 45.00,
     onSale:        true,
     size: '≈ 10 × 15 cm',
     translations: {
@@ -1284,6 +1300,7 @@ GOOD TO KNOW
 • Top part lifts off as a lid
 • Soy wax candle, scent of your choice (see below)
 • Size: approx. 10 × 15 cm
+• Soy wax: 99 g, burn time approx. 20 hours
 • Every piece is one of a kind, small variations are part of its charm`,
       },
       fr: {
@@ -1299,6 +1316,7 @@ BON À SAVOIR
 • La partie supérieure s'enlève comme un couvercle
 • Bougie en cire de soja, parfum au choix (voir ci-dessous)
 • Taille : env. 10 × 15 cm
+• Cire de soja : 99 g, durée de combustion env. 20 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
       de: {
@@ -1314,6 +1332,7 @@ GUT ZU WISSEN
 • Oberer Teil als abnehmbarer Deckel
 • Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
 • Grösse: ca. 10 × 15 cm
+• Sojawachs: 99 g, Brenndauer ca. 20 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
       ru: {
@@ -1329,6 +1348,7 @@ GUT ZU WISSEN
 • Верхняя часть снимается как крышка
 • Свеча из соевого воска, аромат на выбор (см. ниже)
 • Размер: ок. 10 × 15 см
+• Соевый воск: 99 г, время горения около 20 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
     },
