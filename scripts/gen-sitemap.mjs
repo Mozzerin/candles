@@ -46,6 +46,10 @@ for (const p of products) {
 }
 // Blog: German-first articles with an in-page language switch (no per-language URLs)
 urls.push(entry(SITE + '/blog.html',                 { changefreq: 'monthly', priority: '0.7' }));
+// Blog posts with all 4 languages: German = bare URL (x-default), others ?lang=xx (matches the pages' hreflang/canonical)
+const blogLangSet = path => [...LANGS.map(l => [l, SITE + path + (l === 'de' ? '' : '?lang=' + l)]), ['x-default', SITE + path]];
+for (const path of ['/blog-limmatzauber-dietikon.html', '/blog-kuerbisfaescht-stoeckweid.html'])
+  for (const l of LANGS) urls.push(entry(SITE + path + (l === 'de' ? '' : '?lang=' + l), { changefreq: 'yearly', priority: '0.7', alternates: blogLangSet(path) }));
 urls.push(entry(SITE + '/blog-hyacinth-order.html',  { changefreq: 'yearly',  priority: '0.7' }));
 urls.push(entry(SITE + '/blog-emmas-lab-story.html', { changefreq: 'yearly',  priority: '0.5' }));
 
@@ -57,4 +61,4 @@ ${urls.join('\n')}
 </urlset>
 `;
 writeFileSync(join(ROOT, 'sitemap.xml'), xml);
-console.log(`sitemap.xml: ${urls.length} URLs (${products.length} products x ${LANGS.length} languages + ${LANGS.length} home + 3 blog)`);
+console.log(`sitemap.xml: ${urls.length} URLs (${products.length} products x ${LANGS.length} languages + ${LANGS.length} home + 3 blog + 2 blog posts x ${LANGS.length} languages)`);
