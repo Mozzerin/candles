@@ -124,6 +124,23 @@
     </g:shipping>
   </item>
   <item>
+    <g:id>harvest-party-box</g:id>
+    <g:title>Harvest &amp; Halloween Plaster Painting Kit – Party Box</g:title>
+    <g:description>Everything you need for a full creative autumn party is in one box — 10 complete harvest and Halloween painting kits, ready to go. Open the box, hit play on your favorite playlist, and let everyone pick a Pumpkin Chick, a Harvest Wagon or a Boo Ghost and paint it their own way.</g:description>
+    <g:link>https://emmas-lab.ch/?product=harvest-party-box</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Harvest_Party_Box1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>49.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
     <g:id>pumpkin-chick-kit</g:id>
     <g:title>Pumpkin Chick Plaster Painting Kit</g:title>
     <g:description>The Pumpkin Chick peeks out of a cracked shell perched on a stitched-up pumpkin — half cute, half spooky. Paint it in cosy autumn colours or go full Halloween. Every piece becomes one of a kind — you choose the colors, the mood, and the final look. Everything you need to paint and personalize your Pumpkin Chick plaster figurine is included in the kit: a plaster figurine, paint set, and brush. Simply open the box, put on your favorite playlist, gather your friends or family, and turn painting into a cozy, creative experience.</g:description>
@@ -166,6 +183,108 @@
     <g:condition>new</g:condition>
     <g:availability>in stock</g:availability>
     <g:price>8.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>christmas-party-box</g:id>
+    <g:title>Christmas Plaster Painting Kit – Party Box</g:title>
+    <g:description>Everything you need for a full festive creative party is in one box — 10 complete Christmas painting kits, ready to go. Each kit holds two figurines: Reindeer &amp; Bauble, Snowman &amp; Wreath, Christmas Tree &amp; Gift or Gingerbread &amp; Star. Open the box, put on some Christmas music, and let everyone paint their own ornaments.</g:description>
+    <g:link>https://emmas-lab.ch/?product=christmas-party-box</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Christmas_Party_Box1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>49.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>christmas-reindeer-kit</g:id>
+    <g:title>Reindeer &amp; Bauble Christmas Plaster Painting Kit</g:title>
+    <g:description>The Reindeer &amp; Bauble kit pairs a cheerful reindeer head with big antlers and a round Christmas bauble decorated with little stars — a classic festive duo. Paint them in traditional red and gold or invent your own winter palette; every piece becomes one of a kind. Everything you need to paint and personalize your Reindeer &amp; Bauble plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.</g:description>
+    <g:link>https://emmas-lab.ch/?product=christmas-reindeer-kit</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Christmas_Reindeer1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>8.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>christmas-snowman-kit</g:id>
+    <g:title>Snowman &amp; Wreath Christmas Plaster Painting Kit</g:title>
+    <g:description>The Snowman &amp; Wreath kit brings together a jolly snowman in a top hat and scarf and a round Christmas wreath with star details. Give the snowman a colorful scarf, make the wreath evergreen or golden — you choose the colors, the mood and the final look. Everything you need to paint and personalize your Snowman &amp; Wreath plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.</g:description>
+    <g:link>https://emmas-lab.ch/?product=christmas-snowman-kit</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Christmas_Snowman1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>8.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>christmas-tree-kit</g:id>
+    <g:title>Christmas Tree &amp; Gift Christmas Plaster Painting Kit</g:title>
+    <g:description>The Christmas Tree &amp; Gift kit features a little Christmas tree with a star on top, baubles and tiny stars, plus a gift box with a big bow. Decorate the tree with bright ornaments and wrap the present in your favorite colors — every piece becomes one of a kind. Everything you need to paint and personalize your Christmas Tree &amp; Gift plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.</g:description>
+    <g:link>https://emmas-lab.ch/?product=christmas-tree-kit</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Christmas_Tree1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>8.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>christmas-gingerbread-kit</g:id>
+    <g:title>Gingerbread &amp; Star Christmas Plaster Painting Kit</g:title>
+    <g:description>The Gingerbread &amp; Star kit pairs a smiling gingerbread man with icing details and a large faceted Christmas star. Paint the gingerbread warm brown with white icing and make the star shine in gold — or go wild with your own festive colors. Everything you need to paint and personalize your Gingerbread &amp; Star plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.</g:description>
+    <g:link>https://emmas-lab.ch/?product=christmas-gingerbread-kit</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Christmas_Gingerbread1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>8.00 CHF</g:price>
+    
+    <g:brand>Emma's Lab</g:brand>
+    <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
+    <g:shipping>
+      <g:country>CH</g:country>
+      <g:price>8.00 CHF</g:price>
+    </g:shipping>
+  </item>
+  <item>
+    <g:id>mix-party-box</g:id>
+    <g:title>Mix Plaster Painting Kit – Party Box (Surprise Designs)</g:title>
+    <g:description>Can't decide? The Mix Party Box brings 10 complete painting kits in random designs from our whole collection — unicorns, dinosaurs, harvest and Halloween figures, and Christmas kits. Every kit is a little surprise, so opening the box is half the fun.</g:description>
+    <g:link>https://emmas-lab.ch/?product=mix-party-box</g:link>
+    <g:image_link>https://emmas-lab.ch/images/products/kits/Mix_Party_Box1.webp</g:image_link>
+    <g:condition>new</g:condition>
+    <g:availability>in stock</g:availability>
+    <g:price>49.00 CHF</g:price>
     
     <g:brand>Emma's Lab</g:brand>
     <g:google_product_category>Toys &amp; Games > Arts and Crafts</g:google_product_category>
