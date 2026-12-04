@@ -1572,6 +1572,7 @@
         </form>
         <div class="form-success" id="form-success">
           <p data-i18n="form.success">✓ Your request has been sent! We will contact you shortly.</p>
+          <p id="form-order-no" style="display:none;margin-top:0.5rem;font-weight:600"></p>
         </div>
         <div class="form-error" id="form-error" style="display:none;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;padding:1rem;font-size:0.875rem;margin-top:0.75rem;text-align:center;">
           <p data-i18n="form.error">✕ Something went wrong. Please try again or contact us directly.</p>
@@ -1607,7 +1608,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261204a"></script>
+<script src="config.js?v=20261204b"></script>
 <script src="products.js?v=20261104a"></script>
 <script src="analytics.js?v=20261103a"></script>
 <script>
@@ -2281,6 +2282,7 @@
     document.getElementById('cart-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     document.getElementById('form-success').style.display = 'none';
+    document.getElementById('form-order-no').style.display = 'none';
     document.getElementById('form-error').style.display = 'none';
     document.getElementById('request-form').style.display = '';
     const btn = document.querySelector('#request-form .submit-btn');
@@ -2361,6 +2363,10 @@
     btn.textContent = t('form.sending');
     document.getElementById('form-error').style.display = 'none';
 
+    // 6-digit order number for the email subject and the customer (no backend, so random, not sequential)
+    const orderNo  = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    const siteLang = `${{ en: 'English', de: 'Deutsch', fr: 'Français', ru: 'Русский' }[currentLang] || currentLang} (${currentLang})`;
+
     const orderLines = cart.map(item => {
       const product = PRODUCTS.find(p => p.id === item.productId);
       const pname = product.translations.en.name;
@@ -2370,6 +2376,8 @@
 
     const params = {
       site_name:   CONFIG.siteName,
+      order_no:    orderNo,
+      site_lang:   siteLang,
       from_name:   name,
       from_email:  email,
       phone:       phone   || '—',
@@ -2384,10 +2392,11 @@
     params.name    = name;
     params.email   = email;
     params.time    = params.sent_at;
-    params.subject = `[${CONFIG.siteName}] ${orderItemsSummary()} – ${params.total} – ${emailDate()}`;
+    params.subject = `[${CONFIG.siteName}] Order #${orderNo} – ${orderItemsSummary()} – ${params.total} – ${emailDate()}`;
     params.message = [
-      'ORDER REQUEST',
+      'ORDER REQUEST #' + orderNo,
       '',
+      `Language: ${siteLang}`,
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${params.phone}`,
@@ -2408,6 +2417,9 @@
         const successEl = document.getElementById('form-success');
         successEl.style.display = 'block';
         successEl.querySelector('p').textContent = t('form.success');
+        const orderNoEl = document.getElementById('form-order-no');
+        orderNoEl.textContent = `${t('form.orderno')} ${orderNo}`;
+        orderNoEl.style.display = '';
         setTimeout(() => { cart = []; saveCart(); updateCartBadge(); }, 1500);
       })
       .catch(() => {
