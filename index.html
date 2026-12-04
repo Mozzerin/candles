@@ -615,6 +615,7 @@
     .flyout-info { flex: 1; min-width: 0; }
     .flyout-name { font-size: 0.85rem; font-weight: 500; line-height: 1.3; margin-bottom: 0.25rem; }
     .flyout-price { font-size: 0.82rem; color: var(--color-muted); }
+    .flyout-scent { font-size: 0.78rem; color: var(--color-muted); font-style: italic; margin-bottom: 0.2rem; }
     .flyout-footer { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .flyout-btn {
       display: block; width: 100%; padding: 0.7rem;
@@ -1590,11 +1591,13 @@
     <img id="flyout-img" class="flyout-img" src="" alt="">
     <div class="flyout-info">
       <div id="flyout-name" class="flyout-name"></div>
+      <div id="flyout-scent" class="flyout-scent" style="display:none"></div>
       <div id="flyout-price" class="flyout-price"></div>
     </div>
   </div>
   <div class="flyout-footer">
     <button class="flyout-btn flyout-btn-primary" onclick="closeCartFlyout();openCart()" data-i18n="flyout.checkout">Checkout</button>
+    <button id="flyout-another" class="flyout-btn flyout-btn-secondary" onclick="flyoutAnotherScent()" data-i18n="flyout.another" style="display:none">+ Another scent</button>
     <button class="flyout-btn flyout-btn-secondary" onclick="closeCartFlyout()" data-i18n="flyout.continue">Continue Shopping</button>
   </div>
 </div>
@@ -1604,7 +1607,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261128b"></script>
+<script src="config.js?v=20261204a"></script>
 <script src="products.js?v=20261104a"></script>
 <script src="analytics.js?v=20261103a"></script>
 <script>
@@ -2114,7 +2117,7 @@
     else cart.push({ productId: pdProductId, qty: pdQty, scent: scentLabel || null });
     saveCart();
     updateCartBadge();
-    showCartFlyout(pdProductId);
+    showCartFlyout(pdProductId, scentLabel);
     if (p) trackAddToCart(p, pdQty, pdScent);
     closeProduct();
   }
@@ -2140,14 +2143,26 @@
   }
 
   let flyoutTimer;
-  function showCartFlyout(productId) {
+  // Product shown in the flyout, so "+ Another scent" can reopen the same candle with no scent picked.
+  let flyoutProductId = null;
+  function showCartFlyout(productId, scentLabel = null) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
+    flyoutProductId = productId;
+    const scentEl = document.getElementById('flyout-scent');
+    scentEl.textContent = scentLabel || '';
+    scentEl.style.display = scentLabel ? '' : 'none';
+    document.getElementById('flyout-another').style.display = p.category === 'candle' ? '' : 'none';
     const name = (p.translations[currentLang] || p.translations.en).name;
     document.getElementById('flyout-img').src   = p.images ? p.images[0] : p.image;
     document.getElementById('flyout-name').textContent  = name;
     document.getElementById('flyout-price').textContent = formatPrice(p.price);
     document.getElementById('cart-flyout').classList.add('show');
+  }
+
+  function flyoutAnotherScent() {
+    closeCartFlyout();
+    if (flyoutProductId) openProduct(flyoutProductId);
   }
 
   function closeCartFlyout() {
