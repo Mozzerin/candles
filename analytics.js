@@ -114,7 +114,7 @@ function _gaItem(product, extra = {}) {
 function _cartItems(cart) {
   return cart.map(item => {
     const product = PRODUCTS.find(p => p.id === item.productId);
-    return product ? _gaItem(product, { quantity: item.qty, scent: item.scent }) : null;
+    return product ? _gaItem(product, { quantity: item.qty, scent: item.scentId || item.scent }) : null;
   }).filter(Boolean);
 }
 

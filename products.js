@@ -1321,6 +1321,15 @@ Party Box создан для дней рождений, семейных вст
     originalPrice: null,
     onSale:        false,
     size: '≈ 12 × 8 cm',
+    // In stock (owner's inventory 13.12.2026); everything beyond this is made to order (CONFIG.madeToOrderScents)
+    stock: [
+      { scent: 'mulled-wine', qty: 6 },
+      { scent: 'winterwald', qty: 4 },
+      { scent: 'barberry-candy', qty: 3 },
+      { scent: 'lemongrass-ginger', qty: 3 },
+      { scent: 'nordic-berry-birch', qty: 1 },
+      { scent: 'clean-linen', qty: 1 },
+    ],
     translations: {
       en: {
         name: 'Frog Candle',
@@ -1560,6 +1569,15 @@ GUT ZU WISSEN
     originalPrice: null,
     onSale:        false,
     size: '≈ 10 × 12 cm',
+    // In stock (owner's inventory 13.12.2026); everything beyond this is made to order (CONFIG.madeToOrderScents)
+    stock: [
+      { scent: 'mulled-wine', color: 'gold', qty: 2 },
+      { scent: 'mulled-wine', color: 'silver', qty: 2 },
+      { scent: 'winterwald', color: 'gold', qty: 1 },
+      { scent: 'barberry-candy', color: 'gold', qty: 1 },
+      { scent: 'lemongrass-ginger', color: 'silver', qty: 1 },
+      { scent: 'nordic-berry-birch', color: 'silver', qty: 1 },
+    ],
     translations: {
       en: {
         name: 'Carousel Candle',
@@ -1647,6 +1665,12 @@ GUT ZU WISSEN
     originalPrice: null,
     onSale:        false,
     size: '≈ 7 × 8 cm',
+    // In stock (owner's inventory 13.12.2026); everything beyond this is made to order (CONFIG.madeToOrderScents)
+    stock: [
+      { scent: 'mulled-wine', color: 'gold', qty: 2 },
+      { scent: 'winterwald', color: 'gold', qty: 1 },
+      { scent: 'lemongrass-ginger', color: 'blue', qty: 1 },
+    ],
     translations: {
       en: {
         name: 'Christmas Bauble Candle',
@@ -1812,6 +1836,13 @@ GUT ZU WISSEN
     originalPrice: 45.00,
     onSale:        true,
     size: '≈ 10 × 15 cm',
+    // In stock (owner's inventory 13.12.2026); everything beyond this is made to order (CONFIG.madeToOrderScents)
+    stock: [
+      { scent: 'lemongrass-ginger', qty: 4 },
+      { scent: 'mulled-wine', qty: 3 },
+      { scent: 'library', qty: 2 },
+      { scent: 'winterwald', qty: 1 },
+    ],
     translations: {
       en: {
         name: 'Roly-Poly Doll Candle',
