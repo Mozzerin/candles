@@ -562,6 +562,82 @@ Was enthalten ist:
   },
 
   {
+    id:            'harvest-party-box',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Harvest_Party_Box1.webp',
+      'images/products/kits/Pumpkin_Chick1.webp',
+      'images/products/kits/Harvest_Wagon1.webp',
+      'images/products/kits/Boo_Ghost1.webp',
+    ],
+    price:         49.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Harvest & Halloween Plaster Painting Kit – Party Box',
+        description: `Everything you need for a full creative autumn party is in one box — 10 complete harvest and Halloween painting kits, ready to go. Open the box, hit play on your favorite playlist, and let everyone pick a Pumpkin Chick, a Harvest Wagon or a Boo Ghost and paint it their own way.
+
+This Party Box is made for Halloween parties, autumn birthdays, family gatherings, school events, creative workshops, and any group celebration where you want to give people something fun and hands-on to make together.
+
+At CHF 4.90 per kit, the Party Box saves you 38% compared to buying individually — the best value for groups.
+
+What's included (×10 complete kits, mixed autumn designs):
+• 10 plaster figurines ready to paint (Pumpkin Chick, Harvest Wagon, Boo Ghost)
+• 10 paint sets
+• 10 paintbrushes
+• 10 postcards
+• 20 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture Récolte & Halloween en Plâtre – Party Box',
+        description: `Tout ce qu'il faut pour une fête créative d'automne dans une seule boîte — 10 kits de peinture récolte et Halloween complets, prêts à l'emploi. Ouvrez la boîte, lancez votre playlist préférée, et laissez chacun choisir un Pumpkin Chick, un Harvest Wagon ou un Boo Ghost et le peindre à sa façon.
+
+Cette Party Box est idéale pour les fêtes d'Halloween, les anniversaires d'automne, les réunions en famille, les fêtes scolaires, les ateliers créatifs et toute célébration en groupe où vous souhaitez offrir quelque chose de fun à créer avec les mains.
+
+À CHF 4,90 par kit, la Party Box vous fait économiser 38 % par rapport à l'achat individuel — le meilleur rapport qualité-prix pour les groupes.
+
+Ce qui est inclus (×10 kits complets, motifs d'automne assortis) :
+• 10 figurines en plâtre prêtes à peindre (Pumpkin Chick, Harvest Wagon, Boo Ghost)
+• 10 sets de peinture
+• 10 pinceaux
+• 10 cartes postales
+• 20 autocollants`,
+      },
+      de: {
+        name:        'Ernte & Halloween Gipsmalerei-Set – Party Box',
+        description: `Alles, was Sie für eine vollständige Herbst-Kreativparty brauchen, in einer Box — 10 komplette Ernte- und Halloween-Mal-Sets, sofort einsatzbereit. Öffnen Sie die Box, legen Sie Ihre Lieblingsplaylist auf und lassen Sie jeden ein Pumpkin Chick, einen Harvest Wagon oder ein Boo Ghost auswählen und nach eigener Vorstellung bemalen.
+
+Diese Party Box ist ideal für Halloween-Partys, Herbst-Geburtstage, Familientreffen, Schulevents, kreative Workshops und jede Gruppenfeier, bei der Sie den Gästen etwas Spassiges zum Selbermachen schenken möchten.
+
+Mit CHF 4,90 pro Kit sparen Sie mit der Party Box 38 % gegenüber dem Einzelkauf — der beste Preis für Gruppen.
+
+Was enthalten ist (×10 komplette Sets, gemischte Herbstmotive):
+• 10 Gipsfiguren, bereit zum Bemalen (Pumpkin Chick, Harvest Wagon, Boo Ghost)
+• 10 Farb-Sets
+• 10 Pinsel
+• 10 Postkarten
+• 20 Sticker`,
+      },
+      ru: {
+        name:        'Набор для росписи гипса «Урожай и Хэллоуин» – Party Box',
+        description: `Всё необходимое для осенней творческой вечеринки в одной коробке — 10 полных наборов для росписи в осенней и хэллоуинской тематике, готовых к использованию. Откройте коробку, включите музыку и позвольте каждому выбрать Pumpkin Chick, Harvest Wagon или Boo Ghost и раскрасить по-своему.
+
+Party Box создан для вечеринок на Хэллоуин, осенних дней рождений, семейных встреч, школьных праздников, творческих мастер-классов и любых групповых мероприятий, где хочется дать людям что-то интересное для совместного творчества.
+
+По CHF 4.90 за набор, Party Box экономит 38% по сравнению с покупкой по одному — лучшая цена для группы.
+
+Что входит (×10 полных наборов, осенние дизайны вперемешку):
+• 10 гипсовых фигурок, готовых к росписи (Pumpkin Chick, Harvest Wagon, Boo Ghost)
+• 10 наборов красок
+• 10 кистей
+• 10 открыток
+• 20 наклеек`,
+      },
+    },
+  },
+
+  {
     id:            'pumpkin-chick-kit',
     category:      'kids',
     images:        [
@@ -776,6 +852,456 @@ Boo Ghost — добродушное маленькое привидение с 
 • кисть
 • открытка
 • 2 наклейки`,
+      },
+    },
+  },
+
+  {
+    id:            'christmas-party-box',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Christmas_Party_Box1.webp',
+      'images/products/kits/Christmas_Reindeer1.webp',
+      'images/products/kits/Christmas_Snowman1.webp',
+      'images/products/kits/Christmas_Tree1.webp',
+      'images/products/kits/Christmas_Gingerbread1.webp',
+    ],
+    price:         49.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Christmas Plaster Painting Kit – Party Box',
+        description: `Everything you need for a full festive creative party is in one box — 10 complete Christmas painting kits, ready to go. Each kit holds two figurines: Reindeer & Bauble, Snowman & Wreath, Christmas Tree & Gift or Gingerbread & Star. Open the box, put on some Christmas music, and let everyone paint their own ornaments.
+
+This Party Box is made for Christmas parties, Advent afternoons, class and team celebrations, family gatherings, creative workshops, and Secret Santa groups — everyone takes home hand-painted decorations for the tree or the table.
+
+At CHF 4.90 per kit, the Party Box saves you 38% compared to buying individually — the best value for groups.
+
+What's included (×10 complete kits, mixed Christmas designs):
+• 20 plaster figurines ready to paint (2 per kit)
+• 20 paints (2 per kit)
+• 10 paintbrushes
+• 10 Christmas postcards
+• 40 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture de Noël en Plâtre – Party Box',
+        description: `Tout ce qu'il faut pour une fête créative de Noël dans une seule boîte — 10 kits de peinture de Noël complets, prêts à l'emploi. Chaque kit contient deux figurines : Renne & Boule, Bonhomme de neige & Couronne, Sapin & Cadeau ou Bonhomme en pain d'épices & Étoile. Ouvrez la boîte, mettez de la musique de Noël, et laissez chacun peindre ses propres décorations.
+
+Cette Party Box est idéale pour les fêtes de Noël, les après-midis de l'Avent, les fêtes de classe ou d'équipe, les réunions en famille, les ateliers créatifs et les groupes de Secret Santa — chacun repart avec des décorations peintes à la main pour le sapin ou la table.
+
+À CHF 4,90 par kit, la Party Box vous fait économiser 38 % par rapport à l'achat individuel — le meilleur rapport qualité-prix pour les groupes.
+
+Ce qui est inclus (×10 kits complets, motifs de Noël assortis) :
+• 20 figurines en plâtre prêtes à peindre (2 par kit)
+• 20 peintures (2 par kit)
+• 10 pinceaux
+• 10 cartes postales de Noël
+• 40 autocollants`,
+      },
+      de: {
+        name:        'Weihnachts-Gipsmalerei-Set – Party Box',
+        description: `Alles, was Sie für eine vollständige weihnachtliche Kreativparty brauchen, in einer Box — 10 komplette Weihnachts-Mal-Sets, sofort einsatzbereit. Jedes Set enthält zwei Figuren: Rentier & Kugel, Schneemann & Kranz, Tannenbaum & Geschenk oder Lebkuchen & Stern. Öffnen Sie die Box, legen Sie Weihnachtsmusik auf und lassen Sie jeden seinen eigenen Schmuck bemalen.
+
+Diese Party Box ist ideal für Weihnachtsfeiern, Adventsnachmittage, Klassen- und Teamfeiern, Familientreffen, kreative Workshops und Wichtelrunden — alle nehmen handbemalten Baum- oder Tischschmuck mit nach Hause.
+
+Mit CHF 4,90 pro Kit sparen Sie mit der Party Box 38 % gegenüber dem Einzelkauf — der beste Preis für Gruppen.
+
+Was enthalten ist (×10 komplette Sets, gemischte Weihnachtsmotive):
+• 20 Gipsfiguren, bereit zum Bemalen (2 pro Set)
+• 20 Farben (2 pro Set)
+• 10 Pinsel
+• 10 Weihnachtspostkarten
+• 40 Sticker`,
+      },
+      ru: {
+        name:        'Рождественский набор для росписи гипса – Party Box',
+        description: `Всё необходимое для праздничной творческой вечеринки в одной коробке — 10 полных рождественских наборов для росписи, готовых к использованию. В каждом наборе две фигурки: «Олень и шар», «Снеговик и венок», «Ёлка и подарок» или «Пряник и звезда». Откройте коробку, включите рождественскую музыку — и пусть каждый распишет свои украшения.
+
+Party Box создан для рождественских вечеринок, адвентских посиделок, праздников в классе или команде, семейных встреч, творческих мастер-классов и игры в «Тайного Санту» — каждый унесёт домой расписанные своими руками украшения для ёлки или стола.
+
+По CHF 4.90 за набор, Party Box экономит 38% по сравнению с покупкой по одному — лучшая цена для группы.
+
+Что входит (×10 полных наборов, рождественские дизайны вперемешку):
+• 20 гипсовых фигурок, готовых к росписи (по 2 в наборе)
+• 20 красок (по 2 в наборе)
+• 10 кистей
+• 10 рождественских открыток
+• 40 наклеек`,
+      },
+    },
+  },
+
+  {
+    id:            'christmas-reindeer-kit',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Christmas_Reindeer1.webp',
+      'images/products/kits/Christmas_Reindeer2.webp',
+    ],
+    price:         8.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Reindeer & Bauble Christmas Plaster Painting Kit',
+        description: `Everything you need to paint and personalize your Reindeer & Bauble plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.
+
+This kit is perfect for Advent weekends at home, Christmas parties, children's birthdays, family gatherings, creative workshops, or as a small Secret Santa gift or stocking filler. Painted figurines make lovely handmade tree ornaments and table decorations — and a great way to slow down and enjoy the festive season.
+
+The Reindeer & Bauble kit pairs a cheerful reindeer head with big antlers and a round Christmas bauble decorated with little stars — a classic festive duo. Paint them in traditional red and gold or invent your own winter palette; every piece becomes one of a kind.
+
+What's included:
+• 2 plaster figurines ready to paint: a reindeer and a Christmas bauble
+• 2 paints
+• paintbrush
+• Christmas postcard
+• 4 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture de Noël Renne & Boule en Plâtre',
+        description: `Tout ce dont vous avez besoin pour peindre et personnaliser vos figurines Renne & Boule en plâtre est inclus dans le kit : deux figurines en plâtre, deux peintures et un pinceau. Ouvrez simplement le sachet, mettez votre playlist de Noël préférée, réunissez vos amis ou votre famille, et transformez la peinture en une expérience créative et chaleureuse.
+
+Ce kit est parfait pour les week-ends de l'Avent à la maison, les fêtes de Noël, les anniversaires d'enfants, les réunions en famille, les ateliers créatifs, ou comme petit cadeau de Secret Santa ou de chaussette de Noël. Les figurines peintes deviennent de jolies décorations faites main pour le sapin ou la table — et une belle façon de ralentir et de savourer les fêtes.
+
+Le kit Renne & Boule réunit une joyeuse tête de renne aux grands bois et une boule de Noël ronde ornée de petites étoiles — un duo festif classique. Peignez-les en rouge et or traditionnels ou inventez votre propre palette d'hiver ; chaque pièce devient unique.
+
+Ce qui est inclus :
+• 2 figurines en plâtre prêtes à peindre : un renne et une boule de Noël
+• 2 peintures
+• pinceau
+• carte postale de Noël
+• 4 autocollants`,
+      },
+      de: {
+        name:        'Rentier & Kugel Weihnachts-Gipsmalerei-Set',
+        description: `Alles, was Sie zum Bemalen und Personalisieren Ihrer Rentier & Kugel Gipsfiguren brauchen, ist im Kit enthalten: zwei Gipsfiguren, zwei Farben und ein Pinsel. Öffnen Sie einfach das Säckchen, legen Sie Ihre liebste Weihnachtsplaylist auf, holen Sie Freunde oder Familie dazu und machen Sie das Malen zu einem gemütlichen, kreativen Erlebnis.
+
+Dieses Kit ist perfekt für Adventswochenenden zu Hause, Weihnachtsfeiern, Kindergeburtstage, Familientreffen, kreative Workshops oder als kleines Wichtelgeschenk und Adventskalender-Überraschung. Die bemalten Figuren werden zu schönem selbstgemachtem Baum- und Tischschmuck — und sind eine wunderbare Art, die Festtage entspannt zu geniessen.
+
+Das Set Rentier & Kugel kombiniert einen fröhlichen Rentierkopf mit grossem Geweih und eine runde Weihnachtskugel mit kleinen Sternen — ein klassisches Festtagsduo. Bemalen Sie sie in traditionellem Rot und Gold oder erfinden Sie Ihre eigene Winterpalette; jedes Stück wird zum Unikat.
+
+Was enthalten ist:
+• 2 Gipsfiguren, bereit zum Bemalen: ein Rentier und eine Weihnachtskugel
+• 2 Farben
+• Pinsel
+• Weihnachtspostkarte
+• 4 Sticker`,
+      },
+      ru: {
+        name:        'Рождественский набор для росписи гипса «Олень и шар»',
+        description: `Всё необходимое для росписи и украшения фигурок «Олень и шар» уже в наборе: две гипсовые фигурки, две краски и кисть. Просто откройте пакетик, включите любимый рождественский плейлист, позовите друзей или семью — и превратите рисование в уютное творческое занятие.
+
+Набор идеально подойдёт для адвентских выходных дома, рождественских вечеринок, детских дней рождения, семейных встреч, творческих мастер-классов или как маленький подарок для «Тайного Санты». Расписанные фигурки станут милыми украшениями ручной работы для ёлки или праздничного стола — и отличным способом замедлиться и насладиться праздниками.
+
+В наборе «Олень и шар» — весёлая голова оленя с большими рогами и круглый ёлочный шар со звёздочками: классический праздничный дуэт. Раскрасьте их в традиционные красный и золотой или придумайте свою зимнюю палитру — каждая фигурка станет уникальной.
+
+Что входит в набор:
+• 2 гипсовые фигурки, готовые к росписи: олень и ёлочный шар
+• 2 краски
+• кисть
+• рождественская открытка
+• 4 наклейки`,
+      },
+    },
+  },
+
+  {
+    id:            'christmas-snowman-kit',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Christmas_Snowman1.webp',
+      'images/products/kits/Christmas_Snowman2.webp',
+    ],
+    price:         8.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Snowman & Wreath Christmas Plaster Painting Kit',
+        description: `Everything you need to paint and personalize your Snowman & Wreath plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.
+
+This kit is perfect for Advent weekends at home, Christmas parties, children's birthdays, family gatherings, creative workshops, or as a small Secret Santa gift or stocking filler. Painted figurines make lovely handmade tree ornaments and table decorations — and a great way to slow down and enjoy the festive season.
+
+The Snowman & Wreath kit brings together a jolly snowman in a top hat and scarf and a round Christmas wreath with star details. Give the snowman a colorful scarf, make the wreath evergreen or golden — you choose the colors, the mood and the final look.
+
+What's included:
+• 2 plaster figurines ready to paint: a snowman and a Christmas wreath
+• 2 paints
+• paintbrush
+• Christmas postcard
+• 4 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture de Noël Bonhomme de neige & Couronne en Plâtre',
+        description: `Tout ce dont vous avez besoin pour peindre et personnaliser vos figurines Bonhomme de neige & Couronne en plâtre est inclus dans le kit : deux figurines en plâtre, deux peintures et un pinceau. Ouvrez simplement le sachet, mettez votre playlist de Noël préférée, réunissez vos amis ou votre famille, et transformez la peinture en une expérience créative et chaleureuse.
+
+Ce kit est parfait pour les week-ends de l'Avent à la maison, les fêtes de Noël, les anniversaires d'enfants, les réunions en famille, les ateliers créatifs, ou comme petit cadeau de Secret Santa ou de chaussette de Noël. Les figurines peintes deviennent de jolies décorations faites main pour le sapin ou la table — et une belle façon de ralentir et de savourer les fêtes.
+
+Le kit Bonhomme de neige & Couronne réunit un joyeux bonhomme de neige avec chapeau haut-de-forme et écharpe, et une couronne de Noël ornée d'étoiles. Offrez au bonhomme une écharpe colorée, rendez la couronne verte ou dorée — vous choisissez les couleurs, l'ambiance et le résultat final.
+
+Ce qui est inclus :
+• 2 figurines en plâtre prêtes à peindre : un bonhomme de neige et une couronne de Noël
+• 2 peintures
+• pinceau
+• carte postale de Noël
+• 4 autocollants`,
+      },
+      de: {
+        name:        'Schneemann & Kranz Weihnachts-Gipsmalerei-Set',
+        description: `Alles, was Sie zum Bemalen und Personalisieren Ihrer Schneemann & Kranz Gipsfiguren brauchen, ist im Kit enthalten: zwei Gipsfiguren, zwei Farben und ein Pinsel. Öffnen Sie einfach das Säckchen, legen Sie Ihre liebste Weihnachtsplaylist auf, holen Sie Freunde oder Familie dazu und machen Sie das Malen zu einem gemütlichen, kreativen Erlebnis.
+
+Dieses Kit ist perfekt für Adventswochenenden zu Hause, Weihnachtsfeiern, Kindergeburtstage, Familientreffen, kreative Workshops oder als kleines Wichtelgeschenk und Adventskalender-Überraschung. Die bemalten Figuren werden zu schönem selbstgemachtem Baum- und Tischschmuck — und sind eine wunderbare Art, die Festtage entspannt zu geniessen.
+
+Das Set Schneemann & Kranz vereint einen fröhlichen Schneemann mit Zylinder und Schal und einen runden Weihnachtskranz mit Sternen. Geben Sie dem Schneemann einen bunten Schal, machen Sie den Kranz tannengrün oder golden — Sie wählen Farben, Stimmung und Endergebnis.
+
+Was enthalten ist:
+• 2 Gipsfiguren, bereit zum Bemalen: ein Schneemann und ein Weihnachtskranz
+• 2 Farben
+• Pinsel
+• Weihnachtspostkarte
+• 4 Sticker`,
+      },
+      ru: {
+        name:        'Рождественский набор для росписи гипса «Снеговик и венок»',
+        description: `Всё необходимое для росписи и украшения фигурок «Снеговик и венок» уже в наборе: две гипсовые фигурки, две краски и кисть. Просто откройте пакетик, включите любимый рождественский плейлист, позовите друзей или семью — и превратите рисование в уютное творческое занятие.
+
+Набор идеально подойдёт для адвентских выходных дома, рождественских вечеринок, детских дней рождения, семейных встреч, творческих мастер-классов или как маленький подарок для «Тайного Санты». Расписанные фигурки станут милыми украшениями ручной работы для ёлки или праздничного стола — и отличным способом замедлиться и насладиться праздниками.
+
+В наборе «Снеговик и венок» — весёлый снеговик в цилиндре и шарфе и круглый рождественский венок со звёздочками. Подарите снеговику яркий шарф, сделайте венок зелёным или золотым — вы выбираете цвета, настроение и итоговый вид.
+
+Что входит в набор:
+• 2 гипсовые фигурки, готовые к росписи: снеговик и рождественский венок
+• 2 краски
+• кисть
+• рождественская открытка
+• 4 наклейки`,
+      },
+    },
+  },
+
+  {
+    id:            'christmas-tree-kit',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Christmas_Tree1.webp',
+      'images/products/kits/Christmas_Tree2.webp',
+    ],
+    price:         8.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Christmas Tree & Gift Christmas Plaster Painting Kit',
+        description: `Everything you need to paint and personalize your Christmas Tree & Gift plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.
+
+This kit is perfect for Advent weekends at home, Christmas parties, children's birthdays, family gatherings, creative workshops, or as a small Secret Santa gift or stocking filler. Painted figurines make lovely handmade tree ornaments and table decorations — and a great way to slow down and enjoy the festive season.
+
+The Christmas Tree & Gift kit features a little Christmas tree with a star on top, baubles and tiny stars, plus a gift box with a big bow. Decorate the tree with bright ornaments and wrap the present in your favorite colors — every piece becomes one of a kind.
+
+What's included:
+• 2 plaster figurines ready to paint: a Christmas tree and a gift box
+• 2 paints
+• paintbrush
+• Christmas postcard
+• 4 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture de Noël Sapin & Cadeau en Plâtre',
+        description: `Tout ce dont vous avez besoin pour peindre et personnaliser vos figurines Sapin & Cadeau en plâtre est inclus dans le kit : deux figurines en plâtre, deux peintures et un pinceau. Ouvrez simplement le sachet, mettez votre playlist de Noël préférée, réunissez vos amis ou votre famille, et transformez la peinture en une expérience créative et chaleureuse.
+
+Ce kit est parfait pour les week-ends de l'Avent à la maison, les fêtes de Noël, les anniversaires d'enfants, les réunions en famille, les ateliers créatifs, ou comme petit cadeau de Secret Santa ou de chaussette de Noël. Les figurines peintes deviennent de jolies décorations faites main pour le sapin ou la table — et une belle façon de ralentir et de savourer les fêtes.
+
+Le kit Sapin & Cadeau comprend un petit sapin de Noël avec son étoile, ses boules et ses petites étoiles, ainsi qu'une boîte cadeau avec un grand nœud. Décorez le sapin de couleurs vives et emballez le cadeau dans vos teintes préférées — chaque pièce devient unique.
+
+Ce qui est inclus :
+• 2 figurines en plâtre prêtes à peindre : un sapin de Noël et une boîte cadeau
+• 2 peintures
+• pinceau
+• carte postale de Noël
+• 4 autocollants`,
+      },
+      de: {
+        name:        'Tannenbaum & Geschenk Weihnachts-Gipsmalerei-Set',
+        description: `Alles, was Sie zum Bemalen und Personalisieren Ihrer Tannenbaum & Geschenk Gipsfiguren brauchen, ist im Kit enthalten: zwei Gipsfiguren, zwei Farben und ein Pinsel. Öffnen Sie einfach das Säckchen, legen Sie Ihre liebste Weihnachtsplaylist auf, holen Sie Freunde oder Familie dazu und machen Sie das Malen zu einem gemütlichen, kreativen Erlebnis.
+
+Dieses Kit ist perfekt für Adventswochenenden zu Hause, Weihnachtsfeiern, Kindergeburtstage, Familientreffen, kreative Workshops oder als kleines Wichtelgeschenk und Adventskalender-Überraschung. Die bemalten Figuren werden zu schönem selbstgemachtem Baum- und Tischschmuck — und sind eine wunderbare Art, die Festtage entspannt zu geniessen.
+
+Das Set Tannenbaum & Geschenk enthält einen kleinen Weihnachtsbaum mit Stern, Kugeln und Sternchen sowie ein Geschenkpaket mit grosser Schleife. Schmücken Sie den Baum mit leuchtenden Farben und verpacken Sie das Geschenk in Ihren Lieblingstönen — jedes Stück wird zum Unikat.
+
+Was enthalten ist:
+• 2 Gipsfiguren, bereit zum Bemalen: ein Tannenbaum und ein Geschenk
+• 2 Farben
+• Pinsel
+• Weihnachtspostkarte
+• 4 Sticker`,
+      },
+      ru: {
+        name:        'Рождественский набор для росписи гипса «Ёлка и подарок»',
+        description: `Всё необходимое для росписи и украшения фигурок «Ёлка и подарок» уже в наборе: две гипсовые фигурки, две краски и кисть. Просто откройте пакетик, включите любимый рождественский плейлист, позовите друзей или семью — и превратите рисование в уютное творческое занятие.
+
+Набор идеально подойдёт для адвентских выходных дома, рождественских вечеринок, детских дней рождения, семейных встреч, творческих мастер-классов или как маленький подарок для «Тайного Санты». Расписанные фигурки станут милыми украшениями ручной работы для ёлки или праздничного стола — и отличным способом замедлиться и насладиться праздниками.
+
+В наборе «Ёлка и подарок» — маленькая ёлочка со звездой, шарами и звёздочками и коробка-подарок с большим бантом. Нарядите ёлку яркими игрушками и упакуйте подарок в любимые цвета — каждая фигурка станет уникальной.
+
+Что входит в набор:
+• 2 гипсовые фигурки, готовые к росписи: ёлочка и подарок
+• 2 краски
+• кисть
+• рождественская открытка
+• 4 наклейки`,
+      },
+    },
+  },
+
+  {
+    id:            'christmas-gingerbread-kit',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Christmas_Gingerbread1.webp',
+      'images/products/kits/Christmas_Gingerbread2.webp',
+    ],
+    price:         8.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Gingerbread & Star Christmas Plaster Painting Kit',
+        description: `Everything you need to paint and personalize your Gingerbread & Star plaster figurines is included in the kit: two plaster figurines, two paints, and a brush. Simply open the bag, put on your favorite Christmas playlist, gather your friends or family, and turn painting into a cozy, creative experience.
+
+This kit is perfect for Advent weekends at home, Christmas parties, children's birthdays, family gatherings, creative workshops, or as a small Secret Santa gift or stocking filler. Painted figurines make lovely handmade tree ornaments and table decorations — and a great way to slow down and enjoy the festive season.
+
+The Gingerbread & Star kit pairs a smiling gingerbread man with icing details and a large faceted Christmas star. Paint the gingerbread warm brown with white icing and make the star shine in gold — or go wild with your own festive colors.
+
+What's included:
+• 2 plaster figurines ready to paint: a gingerbread man and a Christmas star
+• 2 paints
+• paintbrush
+• Christmas postcard
+• 4 stickers`,
+      },
+      fr: {
+        name:        'Kit de Peinture de Noël Bonhomme en pain d\'épices & Étoile en Plâtre',
+        description: `Tout ce dont vous avez besoin pour peindre et personnaliser vos figurines Bonhomme en pain d'épices & Étoile en plâtre est inclus dans le kit : deux figurines en plâtre, deux peintures et un pinceau. Ouvrez simplement le sachet, mettez votre playlist de Noël préférée, réunissez vos amis ou votre famille, et transformez la peinture en une expérience créative et chaleureuse.
+
+Ce kit est parfait pour les week-ends de l'Avent à la maison, les fêtes de Noël, les anniversaires d'enfants, les réunions en famille, les ateliers créatifs, ou comme petit cadeau de Secret Santa ou de chaussette de Noël. Les figurines peintes deviennent de jolies décorations faites main pour le sapin ou la table — et une belle façon de ralentir et de savourer les fêtes.
+
+Le kit Bonhomme en pain d'épices & Étoile associe un bonhomme souriant aux détails de glaçage et une grande étoile de Noël à facettes. Peignez le pain d'épices en brun chaud avec un glaçage blanc et faites briller l'étoile en doré — ou laissez libre cours à vos couleurs de fête.
+
+Ce qui est inclus :
+• 2 figurines en plâtre prêtes à peindre : un bonhomme en pain d'épices et une étoile de Noël
+• 2 peintures
+• pinceau
+• carte postale de Noël
+• 4 autocollants`,
+      },
+      de: {
+        name:        'Lebkuchen & Stern Weihnachts-Gipsmalerei-Set',
+        description: `Alles, was Sie zum Bemalen und Personalisieren Ihrer Lebkuchen & Stern Gipsfiguren brauchen, ist im Kit enthalten: zwei Gipsfiguren, zwei Farben und ein Pinsel. Öffnen Sie einfach das Säckchen, legen Sie Ihre liebste Weihnachtsplaylist auf, holen Sie Freunde oder Familie dazu und machen Sie das Malen zu einem gemütlichen, kreativen Erlebnis.
+
+Dieses Kit ist perfekt für Adventswochenenden zu Hause, Weihnachtsfeiern, Kindergeburtstage, Familientreffen, kreative Workshops oder als kleines Wichtelgeschenk und Adventskalender-Überraschung. Die bemalten Figuren werden zu schönem selbstgemachtem Baum- und Tischschmuck — und sind eine wunderbare Art, die Festtage entspannt zu geniessen.
+
+Das Set Lebkuchen & Stern kombiniert einen lächelnden Lebkuchenmann mit Zuckerguss-Details und einen grossen facettierten Weihnachtsstern. Bemalen Sie den Lebkuchen warm-braun mit weissem Guss und lassen Sie den Stern golden leuchten — oder wählen Sie Ihre eigenen Festtagsfarben.
+
+Was enthalten ist:
+• 2 Gipsfiguren, bereit zum Bemalen: ein Lebkuchenmann und ein Weihnachtsstern
+• 2 Farben
+• Pinsel
+• Weihnachtspostkarte
+• 4 Sticker`,
+      },
+      ru: {
+        name:        'Рождественский набор для росписи гипса «Пряник и звезда»',
+        description: `Всё необходимое для росписи и украшения фигурок «Пряник и звезда» уже в наборе: две гипсовые фигурки, две краски и кисть. Просто откройте пакетик, включите любимый рождественский плейлист, позовите друзей или семью — и превратите рисование в уютное творческое занятие.
+
+Набор идеально подойдёт для адвентских выходных дома, рождественских вечеринок, детских дней рождения, семейных встреч, творческих мастер-классов или как маленький подарок для «Тайного Санты». Расписанные фигурки станут милыми украшениями ручной работы для ёлки или праздничного стола — и отличным способом замедлиться и насладиться праздниками.
+
+В наборе «Пряник и звезда» — улыбчивый пряничный человечек с глазурными узорами и большая гранёная рождественская звезда. Раскрасьте пряник в тёплый коричневый с белой глазурью, а звезду — в золото, или придумайте свои праздничные цвета.
+
+Что входит в набор:
+• 2 гипсовые фигурки, готовые к росписи: пряничный человечек и рождественская звезда
+• 2 краски
+• кисть
+• рождественская открытка
+• 4 наклейки`,
+      },
+    },
+  },
+
+  {
+    id:            'mix-party-box',
+    category:      'kids',
+    images:        [
+      'images/products/kits/Mix_Party_Box1.webp',
+      'images/products/kits/Moonlight_Unicorn1.webp',
+      'images/products/kits/Stegosaurus1.webp',
+      'images/products/kits/Pumpkin_Chick1.webp',
+      'images/products/kits/Christmas_Reindeer1.webp',
+    ],
+    price:         49.00,
+    originalPrice: null,
+    onSale:        false,
+    translations: {
+      en: {
+        name:        'Mix Plaster Painting Kit – Party Box (Surprise Designs)',
+        description: `Can't decide? The Mix Party Box brings 10 complete painting kits in random designs from our whole collection — unicorns, dinosaurs, harvest and Halloween figures, and Christmas kits. Every kit is a little surprise, so opening the box is half the fun.
+
+This Party Box is made for birthday parties, family gatherings, school events, creative workshops, and any group celebration where everyone should find a favorite figure to paint and take home.
+
+At CHF 4.90 per kit, the Party Box saves you 38% compared to buying individually — the best value for groups.
+
+What's included (×10 complete kits, random designs from all collections):
+• plaster figurines ready to paint (1 or 2 per kit, depending on the design)
+• paints for every kit
+• 10 paintbrushes
+• 10 postcards
+• stickers in every kit`,
+      },
+      fr: {
+        name:        'Kit de Peinture Mix en Plâtre – Party Box (Motifs Surprise)',
+        description: `Difficile de choisir ? La Mix Party Box réunit 10 kits de peinture complets aux motifs aléatoires issus de toute notre collection — licornes, dinosaures, figurines de récolte et d'Halloween, et kits de Noël. Chaque kit est une petite surprise : ouvrir la boîte fait déjà partie du plaisir.
+
+Cette Party Box est idéale pour les anniversaires, les réunions en famille, les fêtes scolaires, les ateliers créatifs et toute célébration en groupe où chacun doit trouver sa figurine préférée à peindre et à emporter.
+
+À CHF 4,90 par kit, la Party Box vous fait économiser 38 % par rapport à l'achat individuel — le meilleur rapport qualité-prix pour les groupes.
+
+Ce qui est inclus (×10 kits complets, motifs aléatoires de toutes les collections) :
+• figurines en plâtre prêtes à peindre (1 ou 2 par kit selon le motif)
+• peintures pour chaque kit
+• 10 pinceaux
+• 10 cartes postales
+• autocollants dans chaque kit`,
+      },
+      de: {
+        name:        'Mix Gipsmalerei-Set – Party Box (Überraschungsmotive)',
+        description: `Sie können sich nicht entscheiden? Die Mix Party Box enthält 10 komplette Mal-Sets in zufälligen Motiven aus unserer ganzen Kollektion — Einhörner, Dinosaurier, Ernte- und Halloween-Figuren und Weihnachts-Sets. Jedes Set ist eine kleine Überraschung, schon das Auspacken macht Spass.
+
+Diese Party Box ist ideal für Kindergeburtstage, Familientreffen, Schulevents, kreative Workshops und jede Gruppenfeier, bei der jeder seine Lieblingsfigur zum Bemalen und Mitnehmen finden soll.
+
+Mit CHF 4,90 pro Kit sparen Sie mit der Party Box 38 % gegenüber dem Einzelkauf — der beste Preis für Gruppen.
+
+Was enthalten ist (×10 komplette Sets, zufällige Motive aus allen Kollektionen):
+• Gipsfiguren, bereit zum Bemalen (1 oder 2 pro Set, je nach Motiv)
+• Farben für jedes Set
+• 10 Pinsel
+• 10 Postkarten
+• Sticker in jedem Set`,
+      },
+      ru: {
+        name:        'Набор для росписи гипса Mix – Party Box (дизайны-сюрприз)',
+        description: `Не можете выбрать? В Mix Party Box — 10 полных наборов для росписи в случайных дизайнах из всей нашей коллекции: единороги, динозавры, осенние и хэллоуинские фигурки и рождественские наборы. Каждый набор — маленький сюрприз, так что открывать коробку уже половина удовольствия.
+
+Party Box создан для дней рождений, семейных встреч, школьных праздников, творческих мастер-классов и любых групповых мероприятий, где каждый должен найти свою любимую фигурку, расписать её и забрать домой.
+
+По CHF 4.90 за набор, Party Box экономит 38% по сравнению с покупкой по одному — лучшая цена для группы.
+
+Что входит (×10 полных наборов, случайные дизайны из всех коллекций):
+• гипсовые фигурки, готовые к росписи (1 или 2 в наборе, в зависимости от дизайна)
+• краски для каждого набора
+• 10 кистей
+• 10 открыток
+• наклейки в каждом наборе`,
       },
     },
   },

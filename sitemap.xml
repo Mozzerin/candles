@@ -355,6 +355,50 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=dinosaur-kit-2"/>
   </url>
   <url>
+    <loc>https://emmas-lab.ch/?product=harvest-party-box</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=harvest-party-box&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=harvest-party-box&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=harvest-party-box&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=harvest-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=harvest-party-box"/>
+  </url>
+  <url>
     <loc>https://emmas-lab.ch/?product=pumpkin-chick-kit</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -485,6 +529,270 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=boo-ghost-kit&amp;lang=de"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=boo-ghost-kit&amp;lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=boo-ghost-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-party-box</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-party-box&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-party-box&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-party-box&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-reindeer-kit</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-reindeer-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-reindeer-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-snowman-kit</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-snowman-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-snowman-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-tree-kit</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-tree-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-tree-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-gingerbread-kit</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=christmas-gingerbread-kit"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=mix-party-box</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=mix-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=mix-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=mix-party-box&amp;lang=fr</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=mix-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=mix-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=mix-party-box&amp;lang=de</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=mix-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=mix-party-box"/>
+  </url>
+  <url>
+    <loc>https://emmas-lab.ch/?product=mix-party-box&amp;lang=ru</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emmas-lab.ch/?product=mix-party-box"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=de"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://emmas-lab.ch/?product=mix-party-box&amp;lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emmas-lab.ch/?product=mix-party-box"/>
   </url>
   <url>
     <loc>https://emmas-lab.ch/?product=candle-frog</loc>
