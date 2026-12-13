@@ -394,6 +394,8 @@
       display: flex; align-items: center; justify-content: center;
     }
     .qty-btn:hover { background: var(--color-light); }
+    .qty-btn:disabled, #pd-qty-plus:disabled, #pd-add-btn:disabled, .pd-scent-chip:disabled { opacity: 0.35; cursor: default; }
+    #pd-add-btn:disabled:hover { background: #1a1a1a !important; }
     .qty-val { font-size: 0.875rem; min-width: 20px; text-align: center; }
 
     .cart-item-remove {
@@ -1500,7 +1502,7 @@
         <div style="display:flex;align-items:center;border:1px solid #e0e0e0;">
           <button onclick="pdQtyChange(-1)" style="width:36px;height:42px;background:none;border:none;font-size:1.1rem;cursor:pointer;">−</button>
           <span id="pd-qty" style="min-width:36px;text-align:center;font-size:0.95rem;">1</span>
-          <button onclick="pdQtyChange(1)"  style="width:36px;height:42px;background:none;border:none;font-size:1.1rem;cursor:pointer;">+</button>
+          <button id="pd-qty-plus" onclick="pdQtyChange(1)"  style="width:36px;height:42px;background:none;border:none;font-size:1.1rem;cursor:pointer;">+</button>
         </div>
         <button id="pd-add-btn" onclick="pdAddToCart()" style="flex:1;padding:0.85rem 1.5rem;background:#1a1a1a;color:#fff;border:none;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;">
           Add to Cart
@@ -1613,7 +1615,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261213a"></script>
+<script src="config.js?v=20261213b"></script>
 <script src="products.js?v=20261213a"></script>
 <script src="analytics.js?v=20261213a"></script>
 <script>
@@ -2008,16 +2010,19 @@
       document.getElementById('pd-scent-label').textContent = t('scent.label');
       document.getElementById('pd-scent-error').style.display = 'none';
       // In-stock pieces first (products.js `stock`), then the made-to-order scents (CONFIG.madeToOrderScents)
-      const chip = (scentId, color, avail, extra) => {
+      const chip = (scentId, color, avail, extra, disabled = false) => {
         const s = CONFIG.candleScents.find(x => x.id === scentId);
         if (!s) return '';
-        return `<button class="pd-scent-chip" onclick="selectScent('${scentId}', this, '${color || ''}', '${avail}')">${scentLineLabel(scentId, color)}${extra}${s.christmas ? `<span class="pd-scent-badge">${t('scent.badge.christmas')}</span>` : ''}</button>`;
+        return `<button class="pd-scent-chip"${disabled ? ' disabled' : ''} onclick="selectScent('${scentId}', this, '${color || ''}', '${avail}')">${scentLineLabel(scentId, color)}${extra}${s.christmas ? `<span class="pd-scent-badge">${t('scent.badge.christmas')}</span>` : ''}</button>`;
       };
       const stock = (p.stock || []).filter(e => e.qty > 0);
       let html = '';
       if (stock.length) {
         html += `<div class="pd-scent-group">${t('scent.instock')}</div><div class="pd-scent-options">`
-          + stock.map(e => chip(e.scent, e.color, 'stock', `<span class="pd-scent-stock">${t('stock.left').replace('{n}', e.qty)}</span>`)).join('')
+          + stock.map(e => {
+              const left = stockLeft({ productId: p.id, scentId: e.scent, color: e.color || null, avail: 'stock' });
+              return chip(e.scent, e.color, 'stock', `<span class="pd-scent-stock">${left > 0 ? t('stock.left').replace('{n}', left) : t('stock.allincart')}</span>`, left <= 0);
+            }).join('')
           + '</div>';
       }
       html += `<div class="pd-scent-group">${t('scent.mto')}</div><div class="pd-scent-options">`
@@ -2025,10 +2030,12 @@
         + '</div>';
       document.getElementById('pd-scent-options').innerHTML = html;
       scentSection.style.display = '';
+      pdAvail = 'mto'; pdColor = null;
     } else {
       scentSection.style.display = 'none';
     }
 
+    pdSyncQty();
     const modal = document.getElementById('product-modal');
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
@@ -2041,6 +2048,7 @@
     document.querySelectorAll('.pd-scent-chip').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
     document.getElementById('pd-scent-error').style.display = 'none';
+    pdSyncQty();
 
     const scent  = CONFIG.candleScents.find(s => s.id === id);
     const detail = document.getElementById('pd-scent-detail');
@@ -2119,9 +2127,25 @@
     document.getElementById('pd-next').style.opacity = pdImgIndex >= total - 1 ? '0.3' : '1';
   }
 
+  // How many more of the selected piece can still go into the cart (Infinity unless an in-stock piece is selected)
+  function pdAvailable() {
+    if (!pdProductId || !pdScent || pdAvail !== 'stock') return Infinity;
+    return stockLeft({ productId: pdProductId, scentId: pdScent, color: pdColor, avail: 'stock' });
+  }
+  // Keep the modal quantity within stock: '+' stops at the limit, 'Add to cart' is off when nothing is left
+  function pdSyncQty() {
+    const avail = pdAvailable();
+    pdQty = Math.min(Math.max(1, pdQty), Math.max(1, avail));
+    document.getElementById('pd-qty').textContent = pdQty;
+    document.getElementById('pd-qty-plus').disabled = pdQty >= avail;
+    const add = document.getElementById('pd-add-btn');
+    add.disabled = avail <= 0;
+    add.textContent = avail <= 0 ? t('stock.allincart') : t('add.to.cart');
+  }
+
   function pdQtyChange(delta) {
     pdQty = Math.max(1, pdQty + delta);
-    document.getElementById('pd-qty').textContent = pdQty;
+    pdSyncQty();
   }
 
   function pdAddToCart() {
@@ -2256,6 +2280,10 @@
     const e = (p && p.stock || []).find(x => x.scent === item.scentId && (x.color || null) === (item.color || null));
     return e ? e.qty : 0;
   }
+  function stockLeft(line) {
+    const inCart = cart.filter(i => sameLine(i, line)).reduce((n, i) => n + i.qty, 0);
+    return stockQty(line) - inCart;
+  }
   // A saved candle line is still orderable if its piece is in stock or its scent is made to order
   function lineStillValid(item) {
     const p = PRODUCTS.find(x => x.id === item.productId);
@@ -2316,7 +2344,7 @@
             <div class="cart-item-qty">
               <button class="qty-btn" onclick="changeQty(${lineIdx},-1)" aria-label="Decrease">−</button>
               <span class="qty-val">${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${lineIdx},1)" aria-label="Increase">+</button>
+              <button class="qty-btn" onclick="changeQty(${lineIdx},1)" aria-label="Increase"${item.avail === 'stock' && item.qty >= stockQty(item) ? ' disabled' : ''}>+</button>
             </div>
             <button class="cart-item-remove" onclick="removeFromCart(${lineIdx})">Remove</button>
           </div>
