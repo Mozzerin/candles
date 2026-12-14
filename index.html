@@ -1879,6 +1879,12 @@
   var pdOpenId    = null; // id of the product whose modal is OPEN (pdProductId stays set after close)
 
   function isVideo(src) { return /\.mp4$/i.test(src); }
+  // Upload dates of product videos for the VideoObject JSON-LD. KEEP IN SYNC: add a line when a new .mp4 goes into products.js
+  const VIDEO_UPLOAD_DATES = {
+    'frog3.mp4': '2026-09-02', 'froghat3.mp4': '2026-09-02', 'pumpkin4.mp4': '2026-09-02',
+    'carousel5.mp4': '2026-09-02', 'christmas_bauble4.mp4': '2026-09-02', 'hyacinth4.mp4': '2026-09-02',
+    'mouse_king_video.mp4': '2026-12-14',
+  };
 
   /* ── SEO URLs + page meta ────────────────────────────────────────────
      One URL form everywhere (canonical, hreflang, JSON-LD, sitemap.xml):
@@ -2703,6 +2709,17 @@
         ...listed.map(p => {
           const tr   = p.translations.en;
           const imgs = (p.images || [p.image]).filter(i => i && !i.endsWith('.mp4')).map(i => base + '/' + i);
+          const desc = (tr.description || '').split('\n')[0].slice(0, 300) || tr.name;
+          // Product videos for Google (video results, Merchant Center "Video assets"); a video without a date is left out
+          const videos = (p.images || []).filter(i => i && i.endsWith('.mp4') && VIDEO_UPLOAD_DATES[i.split('/').pop()] && imgs.length)
+            .map(i => ({
+              '@type': 'VideoObject',
+              name: tr.name + ' – video',
+              description: desc,
+              thumbnailUrl: [imgs[0]],
+              contentUrl: base + '/' + i,
+              uploadDate: VIDEO_UPLOAD_DATES[i.split('/').pop()],
+            }));
           return {
             '@type': 'Product',
             '@id': seoUrl('en', p.id) + '#product',
@@ -2710,6 +2727,7 @@
             name: tr.name,
             description: (tr.description || '').split('\n')[0].slice(0, 300),
             image: imgs,
+            ...(videos.length ? { subjectOf: videos } : {}),
             brand: { '@type': 'Brand', name: CONFIG.siteName },
             offers: {
               '@type': 'Offer',
