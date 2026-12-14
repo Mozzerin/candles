@@ -1747,10 +1747,10 @@ GUT ZU WISSEN
     id:            'candle-mouse-king-red',
     category:      'candle',
     images:        [
+      'images/products/candles/mouse_king_video.mp4',
       'images/products/candles/scenes/mouse-king-1b.webp',
       'images/products/candles/scenes/mouse-king-2b.webp',
       'images/products/candles/scenes/mouse-king-size-b.webp',
-      'images/products/candles/mouse_king4.mp4',
     ],
     price:         65.00,
     originalPrice: null,
