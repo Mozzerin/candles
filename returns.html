@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, follow">
   <title>Shipping &amp; Returns – Emma's Lab</title>
-  <meta name="description" content="Shipping and return rules for orders placed on emmas-lab.ch: CHF 8 shipping within Switzerland (free from CHF 200), EU from €10 (free from €200), dispatch in 2–5 business days for items in stock and 5–14 days for made-to-order candles, free pickup in Mettmenstetten, 14-day voluntary return of unused products and handling of defective items.">
+  <meta name="description" content="Shipping and return rules for orders placed on emmas-lab.ch: CHF 8 shipping within Switzerland and Liechtenstein, EU from CHF 14 by number of items, free shipping from CHF 149, online payment via Stripe (cards, TWINT and more), dispatch in 2–5 business days for items in stock and 5–14 days for made-to-order candles, free pickup in Mettmenstetten, 14-day voluntary return of unused products and handling of defective items.">
   <link rel="canonical" href="https://emmas-lab.ch/returns.html">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="styles.css?v=20261203a">
@@ -92,11 +92,17 @@
 </div>
 
 <!--
-  KEEP IN SYNC: the shipping facts (CHF 8 within Switzerland, free from CHF 200; EU from €10, free from €200;
-  other countries on request; dispatch 2–5 business days in stock / 5–14 days made to order;
+  KEEP IN SYNC: the shipping and payment facts (CHF 8 per order within Switzerland and Liechtenstein;
+  EU by number of items: CHF 14 for 1–3, CHF 17 for 4–9, CHF 22 for 10–19, free from 20 items;
+  free shipping to CH/LI/EU from CHF 149 goods subtotal; prices and shipping in CHF, EU customers
+  pay in EUR converted by Stripe on the payment page; online payment via Stripe (cards, TWINT,
+  Apple Pay, Google Pay, Klarna, Bancontact, EPS – depending on country and amount) or order
+  request via the form with payment details by email; other countries on request, costs confirmed
+  by email before payment; dispatch 2–5 business days in stock / 5–14 days made to order;
   transit 1–3 business days, pickup in 8932 Mettmenstetten) are duplicated in:
     - config.js 'shipping.ch' / 'shipping.intl' (cart text)
-    - terms.html §5 "Delivery"
+    - terms.html §4 "Payment" and §5 "Delivery"
+    - privacy.html (Stripe as payment processor)
     - index.html JSON-LD `shippingDetails` (shippingRate, handlingTime, transitTime)
     - llms.txt
   Each language block has a "Shipping & Delivery" part (sections 1–4) followed by the Return Policy part.
@@ -119,14 +125,23 @@
     <h2 class="part" id="shipping-en">Shipping &amp; Delivery</h2>
 
     <h2>1. Delivery area and costs</h2>
-    <p>We ship within Switzerland for a flat rate of <strong>CHF 8 per order</strong>, regardless of the number of items. Orders from <strong>CHF 200</strong> ship free.</p>
-    <p>Shipping to EU countries costs <strong>from €10</strong>; orders from <strong>€200</strong> ship free. We confirm the exact shipping cost by email before you pay. Shipping to other countries is possible on request.</p>
+    <p>We ship within Switzerland and Liechtenstein for a flat rate of <strong>CHF 8 per order</strong>, regardless of the number of items.</p>
+    <p>Shipping to EU countries depends on the number of items in the order:</p>
+    <ul>
+      <li>1–3 items: <strong>CHF 14</strong></li>
+      <li>4–9 items: <strong>CHF 17</strong></li>
+      <li>10–19 items: <strong>CHF 22</strong></li>
+      <li>20 items or more: <strong>free</strong></li>
+    </ul>
+    <p>Orders with a goods total from <strong>CHF 149</strong> ship free to Switzerland, Liechtenstein and the EU. The shipping cost is shown at checkout before you pay.</p>
+    <p>Prices and shipping costs are in Swiss francs (CHF). Customers in the EU see and pay the amount in euros (EUR) on the payment page; Stripe converts it at the current exchange rate (Stripe may apply its own conversion rate).</p>
+    <p>Shipping to other countries is possible on request; we confirm the costs by email before you pay.</p>
 
     <h2>2. Pickup</h2>
     <p>You can also collect your order free of charge in <strong>8932 Mettmenstetten</strong>. Choose pickup in your order message; we agree a time and share the exact address by email.</p>
 
     <h2>3. Order and dispatch</h2>
-    <p>After you place an order, we send a confirmation email with the total amount and our bank details. Payment is due before dispatch. We hand your parcel to the carrier within <strong>2–5 business days</strong> of receiving your payment for items in stock, and within <strong>5–14 days</strong> for candles made to order. Each candle shows on the product page whether it is in stock or made to order. We notify you by email once your parcel has been dispatched.</p>
+    <p>You can pay online at checkout through our payment provider Stripe: by card (Visa, Mastercard and others), TWINT, Apple Pay, Google Pay, Klarna, Bancontact or EPS; the methods offered depend on your country and the order amount. Alternatively, you can send an order request via the form on our website; we then send you a confirmation email with the total amount and the payment details. Payment is due before dispatch. We hand your parcel to the carrier within <strong>2–5 business days</strong> of receiving your payment for items in stock, and within <strong>5–14 days</strong> for candles made to order. Each candle shows on the product page whether it is in stock or made to order. We notify you by email once your parcel has been dispatched.</p>
 
     <h2>4. Delivery time and transit</h2>
     <p>Within Switzerland, parcels usually arrive <strong>1–3 business days</strong> after dispatch. Delivery times are estimates and are not guaranteed. The risk of loss or damage passes to you when the parcel is handed over to the carrier.</p>
@@ -186,14 +201,23 @@
     <h2 class="part" id="shipping-de">Versand &amp; Lieferung</h2>
 
     <h2>1. Liefergebiet und Kosten</h2>
-    <p>Wir versenden innerhalb der Schweiz zu einem Pauschalpreis von <strong>CHF 8 pro Bestellung</strong>, unabhängig von der Anzahl der Artikel. Ab <strong>CHF 200</strong> ist der Versand kostenlos.</p>
-    <p>Der Versand in EU-Länder kostet <strong>ab €10</strong>; ab <strong>€200</strong> ist er kostenlos. Die genauen Versandkosten bestätigen wir per E-Mail, bevor Sie bezahlen. Ein Versand in andere Länder ist auf Anfrage möglich.</p>
+    <p>Wir versenden innerhalb der Schweiz und nach Liechtenstein zu einem Pauschalpreis von <strong>CHF 8 pro Bestellung</strong>, unabhängig von der Anzahl der Artikel.</p>
+    <p>Der Versand in EU-Länder richtet sich nach der Anzahl der Artikel in der Bestellung:</p>
+    <ul>
+      <li>1–3 Artikel: <strong>CHF 14</strong></li>
+      <li>4–9 Artikel: <strong>CHF 17</strong></li>
+      <li>10–19 Artikel: <strong>CHF 22</strong></li>
+      <li>ab 20 Artikeln: <strong>kostenlos</strong></li>
+    </ul>
+    <p>Ab einem Warenwert von <strong>CHF 149</strong> ist der Versand in die Schweiz, nach Liechtenstein und in die EU kostenlos. Die Versandkosten werden Ihnen beim Bezahlvorgang angezeigt, bevor Sie bezahlen.</p>
+    <p>Preise und Versandkosten sind in Schweizer Franken (CHF) angegeben. Kundinnen und Kunden in der EU sehen und bezahlen den Betrag auf der Zahlungsseite in Euro (EUR); Stripe rechnet ihn zum aktuellen Wechselkurs um (Stripe kann dabei einen eigenen Umrechnungskurs anwenden).</p>
+    <p>Ein Versand in andere Länder ist auf Anfrage möglich; die Kosten bestätigen wir per E-Mail, bevor Sie bezahlen.</p>
 
     <h2>2. Abholung</h2>
     <p>Sie können Ihre Bestellung auch kostenlos in <strong>8932 Mettmenstetten</strong> abholen. Wählen Sie die Abholung in Ihrer Bestellnachricht; wir vereinbaren einen Termin und teilen Ihnen die genaue Adresse per E-Mail mit.</p>
 
     <h2>3. Bestellung und Versand</h2>
-    <p>Nach Ihrer Bestellung senden wir Ihnen eine Bestätigung per E-Mail mit dem Gesamtbetrag und unseren Bankdaten. Die Zahlung ist vor dem Versand fällig. Wir übergeben Ihr Paket nach Zahlungseingang innerhalb von <strong>2–5 Werktagen</strong> dem Transportunternehmen, wenn die Artikel auf Lager sind, und innerhalb von <strong>5–14 Tagen</strong> bei Kerzen auf Bestellung. Auf der Produktseite sehen Sie bei jeder Kerze, ob sie auf Lager ist oder auf Bestellung gefertigt wird. Über den Versand informieren wir Sie per E-Mail.</p>
+    <p>Sie können online beim Bezahlvorgang über unseren Zahlungsdienstleister Stripe bezahlen: mit Karte (Visa, Mastercard und weitere), TWINT, Apple Pay, Google Pay, Klarna, Bancontact oder EPS; welche Zahlungsarten angeboten werden, hängt von Ihrem Land und dem Bestellbetrag ab. Alternativ können Sie über das Formular auf unserer Website eine Bestellanfrage senden; wir senden Ihnen dann eine Bestätigung per E-Mail mit dem Gesamtbetrag und den Zahlungsangaben. Die Zahlung ist vor dem Versand fällig. Wir übergeben Ihr Paket nach Zahlungseingang innerhalb von <strong>2–5 Werktagen</strong> dem Transportunternehmen, wenn die Artikel auf Lager sind, und innerhalb von <strong>5–14 Tagen</strong> bei Kerzen auf Bestellung. Auf der Produktseite sehen Sie bei jeder Kerze, ob sie auf Lager ist oder auf Bestellung gefertigt wird. Über den Versand informieren wir Sie per E-Mail.</p>
 
     <h2>4. Lieferzeit und Transport</h2>
     <p>Innerhalb der Schweiz treffen Pakete in der Regel <strong>1–3 Werktage</strong> nach dem Versand ein. Lieferzeiten sind Richtwerte und nicht garantiert. Die Gefahr des Verlusts oder der Beschädigung geht mit der Übergabe des Pakets an das Transportunternehmen auf Sie über.</p>
@@ -253,14 +277,23 @@
     <h2 class="part" id="shipping-fr">Expédition &amp; Livraison</h2>
 
     <h2>1. Zone de livraison et frais</h2>
-    <p>Nous livrons en Suisse au tarif forfaitaire de <strong>CHF 8 par commande</strong>, quel que soit le nombre d'articles. La livraison est offerte dès <strong>CHF 200</strong>.</p>
-    <p>La livraison dans les pays de l'UE coûte <strong>dès 10 €</strong> ; elle est offerte dès <strong>200 €</strong>. Nous confirmons les frais exacts par e-mail avant le paiement. Une expédition vers d'autres pays est possible sur demande.</p>
+    <p>Nous livrons en Suisse et au Liechtenstein au tarif forfaitaire de <strong>CHF 8 par commande</strong>, quel que soit le nombre d'articles.</p>
+    <p>La livraison dans les pays de l'UE dépend du nombre d'articles de la commande :</p>
+    <ul>
+      <li>1 à 3 articles : <strong>CHF 14</strong></li>
+      <li>4 à 9 articles : <strong>CHF 17</strong></li>
+      <li>10 à 19 articles : <strong>CHF 22</strong></li>
+      <li>20 articles ou plus : <strong>offerte</strong></li>
+    </ul>
+    <p>La livraison est offerte en Suisse, au Liechtenstein et dans l'UE dès <strong>CHF 149</strong> d'articles. Les frais de livraison sont indiqués lors du paiement, avant que vous ne payiez.</p>
+    <p>Les prix et les frais de livraison sont indiqués en francs suisses (CHF). Les clients dans l'UE voient et paient le montant en euros (EUR) sur la page de paiement ; Stripe le convertit au taux de change en vigueur (Stripe peut appliquer son propre taux de conversion).</p>
+    <p>Une expédition vers d'autres pays est possible sur demande ; nous confirmons les frais par e-mail avant le paiement.</p>
 
     <h2>2. Retrait sur place</h2>
     <p>Vous pouvez aussi retirer votre commande gratuitement à <strong>8932 Mettmenstetten</strong>. Choisissez le retrait dans votre message de commande ; nous convenons d'un horaire et vous communiquons l'adresse exacte par e-mail.</p>
 
     <h2>3. Commande et expédition</h2>
-    <p>Après votre commande, nous vous envoyons un e-mail de confirmation avec le montant total et nos coordonnées bancaires. Le paiement est dû avant l'expédition. Après réception du paiement, nous remettons votre colis au transporteur sous <strong>2 à 5 jours ouvrables</strong> pour les articles en stock et sous <strong>5 à 14 jours</strong> pour les bougies sur commande. La page de chaque bougie indique si elle est en stock ou fabriquée sur commande. Nous vous informons de l'expédition par e-mail.</p>
+    <p>Vous pouvez payer en ligne lors de la commande via notre prestataire de paiement Stripe : par carte (Visa, Mastercard, etc.), TWINT, Apple Pay, Google Pay, Klarna, Bancontact ou EPS ; les moyens proposés dépendent de votre pays et du montant de la commande. Vous pouvez aussi envoyer une demande de commande via le formulaire de notre site ; nous vous envoyons alors un e-mail de confirmation avec le montant total et les coordonnées de paiement. Le paiement est dû avant l'expédition. Après réception du paiement, nous remettons votre colis au transporteur sous <strong>2 à 5 jours ouvrables</strong> pour les articles en stock et sous <strong>5 à 14 jours</strong> pour les bougies sur commande. La page de chaque bougie indique si elle est en stock ou fabriquée sur commande. Nous vous informons de l'expédition par e-mail.</p>
 
     <h2>4. Délai de livraison et transport</h2>
     <p>En Suisse, les colis arrivent généralement <strong>1 à 3 jours ouvrables</strong> après l'expédition. Les délais sont indicatifs et non garantis. Le risque de perte ou de dommage vous est transféré dès la remise du colis au transporteur.</p>
@@ -320,14 +353,23 @@
     <h2 class="part" id="shipping-ru">Отправка и доставка</h2>
 
     <h2>1. Регион доставки и стоимость</h2>
-    <p>Мы отправляем заказы по Швейцарии по фиксированной цене <strong>CHF 8 за заказ</strong>, независимо от количества товаров. При заказе от <strong>CHF 200</strong> доставка бесплатная.</p>
-    <p>Доставка в страны ЕС стоит <strong>от €10</strong>; при заказе от <strong>€200</strong> — бесплатно. Точную стоимость доставки мы подтвердим по электронной почте до оплаты. Отправка в другие страны возможна по запросу.</p>
+    <p>Мы отправляем заказы по Швейцарии и в Лихтенштейн по фиксированной цене <strong>CHF 8 за заказ</strong>, независимо от количества товаров.</p>
+    <p>Стоимость доставки в страны ЕС зависит от количества товаров в заказе:</p>
+    <ul>
+      <li>1–3 товара: <strong>CHF 14</strong></li>
+      <li>4–9 товаров: <strong>CHF 17</strong></li>
+      <li>10–19 товаров: <strong>CHF 22</strong></li>
+      <li>от 20 товаров: <strong>бесплатно</strong></li>
+    </ul>
+    <p>При сумме товаров от <strong>CHF 149</strong> доставка по Швейцарии, в Лихтенштейн и в страны ЕС бесплатная. Стоимость доставки показывается при оформлении заказа до оплаты.</p>
+    <p>Цены и стоимость доставки указаны в швейцарских франках (CHF). Покупатели из ЕС видят и оплачивают сумму в евро (EUR) на странице оплаты; Stripe пересчитывает её по текущему курсу (Stripe может применять собственный курс конвертации).</p>
+    <p>Отправка в другие страны возможна по запросу; стоимость мы подтвердим по электронной почте до оплаты.</p>
 
     <h2>2. Самовывоз</h2>
     <p>Вы также можете бесплатно забрать заказ в <strong>8932 Mettmenstetten</strong>. Укажите самовывоз в сообщении к заказу; мы согласуем время и сообщим точный адрес по электронной почте.</p>
 
     <h2>3. Заказ и отправка</h2>
-    <p>После оформления заказа мы отправляем письмо с подтверждением, итоговой суммой и банковскими реквизитами. Оплата производится до отправки. После получения оплаты мы передаём посылку перевозчику в течение <strong>2–5 рабочих дней</strong>, если товар в наличии, и в течение <strong>5–14 дней</strong> для свечей под заказ. На странице каждой свечи указано, есть ли она в наличии или делается под заказ. Об отправке мы сообщаем по электронной почте.</p>
+    <p>Оплатить заказ можно онлайн при оформлении через нашего платёжного провайдера Stripe: банковской картой (Visa, Mastercard и др.), TWINT, Apple Pay, Google Pay, Klarna, Bancontact или EPS; доступные способы зависят от страны и суммы заказа. Также можно отправить заявку на заказ через форму на сайте — тогда мы пришлём письмо с подтверждением, итоговой суммой и реквизитами для оплаты. Оплата производится до отправки. После получения оплаты мы передаём посылку перевозчику в течение <strong>2–5 рабочих дней</strong>, если товар в наличии, и в течение <strong>5–14 дней</strong> для свечей под заказ. На странице каждой свечи указано, есть ли она в наличии или делается под заказ. Об отправке мы сообщаем по электронной почте.</p>
 
     <h2>4. Срок доставки и риски</h2>
     <p>По Швейцарии посылки обычно приходят через <strong>1–3 рабочих дня</strong> после отправки. Сроки доставки ориентировочные и не гарантируются. Риск утраты или повреждения переходит к вам с момента передачи посылки перевозчику.</p>

@@ -23,7 +23,7 @@ function productImage(p, origin) {
   return img ? [encodeURI(`${origin}/${img}`)] : undefined;
 }
 
-async function main(args) {
+async function handle(args) {
   const origin = process.env.SITE_ORIGIN;
   const headers = args.__ow_headers || {};
   if ((args.__ow_method || '').toLowerCase() !== 'post') return reply(405, { error: 'method' });
@@ -88,6 +88,17 @@ async function main(args) {
     cancel_url: `${origin}/?checkout=cancel&lang=${cart.lang}`,
   });
   return reply(200, { url: session.url });
+}
+
+// Errors are logged without request data (no PII, no keys) and answered with 500;
+// for the webhook that makes Stripe retry the event.
+async function main(args) {
+  try {
+    return await handle(args);
+  } catch (e) {
+    console.error('checkout failed:', e && e.message);
+    return reply(500, { error: 'server' });
+  }
 }
 
 module.exports = { main };

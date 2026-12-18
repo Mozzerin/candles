@@ -416,6 +416,14 @@
     }
     .cart-subtotal-label { font-weight: 600; }
 
+    /* ── Online payment ──────────────────────────────────────── */
+    .pay-section { padding: 1rem 1.5rem 1.25rem; border-top: 2px solid var(--color-text); }
+    .pay-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.2rem 0; }
+    .pay-total { font-weight: 600; border-top: 1px solid var(--color-border); margin-top: 0.3rem; padding-top: 0.5rem; }
+    .pay-note { font-size: 0.78rem; color: var(--color-muted); margin: 0.5rem 0 0; line-height: 1.5; }
+    .pay-or { margin-top: 1rem; }
+    #pay-status { display: none; margin: 0.75rem 1.5rem; }
+
     /* ── Request form ────────────────────────────────────────── */
     .request-form-section {
       padding: 1rem 1.5rem 2rem;
@@ -1543,6 +1551,23 @@
         <div data-i18n="shipping.time">Dispatch: in stock 2–5 business days · made to order 5–14 days</div>
       </div>
 
+      <!-- Online payment (Stripe Checkout via /api/shop/checkout; shown when CONFIG.payments.enabled) -->
+      <div class="pay-section" id="pay-section" style="display:none;">
+        <h3 class="request-form-title" data-i18n="pay.title">Pay online</h3>
+        <div class="form-group">
+          <label class="form-label" for="pay-country" data-i18n="pay.country">Delivery country</label>
+          <select class="form-input" id="pay-country" onchange="setPayCountry(this.value)"></select>
+        </div>
+        <div class="pay-row"><span data-i18n="pay.shipping">Shipping</span><span id="pay-shipping-val"></span></div>
+        <div class="pay-row pay-total"><span data-i18n="pay.total">Total</span><span id="pay-total-val"></span></div>
+        <p class="pay-note" id="pay-eur-note" data-i18n="pay.eurnote" style="display:none;"></p>
+        <button type="button" class="submit-btn" id="pay-btn" onclick="startCheckout()" data-i18n="pay.btn">Pay now</button>
+        <p class="pay-note" data-i18n="pay.methods">TWINT, card, Apple Pay, Google Pay, Klarna</p>
+        <div class="form-error" id="pay-error" style="display:none;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;padding:0.75rem;font-size:0.85rem;margin-top:0.75rem;" data-i18n="pay.error"></div>
+        <p class="pay-note pay-or" data-i18n="pay.or"></p>
+      </div>
+      <div class="form-success" id="pay-status" style="display:none;"></div>
+
       <!-- Request form -->
       <div class="request-form-section" id="request-form-section" style="display:none;">
         <h3 class="request-form-title" data-i18n="form.title">Send a Request</h3>
@@ -1615,7 +1640,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261213b"></script>
+<script src="config.js?v=20261218a"></script>
 <script src="products.js?v=20261214a"></script>
 <script src="analytics.js?v=20261213a"></script>
 <script>
@@ -2326,6 +2351,7 @@
       subtotalEl.style.display = 'none';
       shippingInfo.style.display = 'none';
       formSection.style.display = 'none';
+      document.getElementById('pay-section').style.display = 'none';
       return;
     }
 
@@ -2359,11 +2385,107 @@
     }).join('');
 
     totalVal.textContent = formatPrice(cartTotal());
+    renderPay();
 
     // Re-apply i18n to form section
     document.querySelectorAll('#request-form-section [data-i18n]').forEach(el => {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     ONLINE PAYMENT  (server prices the cart again: config.js + products.js are its source too)
+  ────────────────────────────────────────────────────────────── */
+  const PAY_COUNTRY_KEY = 'ship_country';
+  let payCountry = (() => { try { return localStorage.getItem(PAY_COUNTRY_KEY) || 'CH'; } catch (e) { return 'CH'; } })();
+
+  function payCountries() {
+    const names = (() => { try { return new Intl.DisplayNames([currentLang], { type: 'region' }); } catch (e) { return null; } })();
+    const name = c => (names && names.of(c)) || c;
+    const byName = (a, b) => name(a).localeCompare(name(b), currentLang);
+    return [...CONFIG.shipping.ch.countries, ...[...CONFIG.shipping.eu.countries].sort(byName)].map(c => ({ code: c, name: name(c) }));
+  }
+
+  function setPayCountry(code) {
+    payCountry = code;
+    try { localStorage.setItem(PAY_COUNTRY_KEY, code); } catch (e) {}
+    renderPay();
+  }
+
+  function cartRappen() {
+    return cart.reduce((sum, item) => {
+      const p = PRODUCTS.find(x => x.id === item.productId);
+      return sum + (p ? Math.round(p.price * 100) * item.qty : 0);
+    }, 0);
+  }
+
+  function renderPay() {
+    const section = document.getElementById('pay-section');
+    if (!CONFIG.payments || !CONFIG.payments.enabled || cart.length === 0) { section.style.display = 'none'; return; }
+    section.style.display = '';
+    const sel = document.getElementById('pay-country');
+    const list = payCountries();
+    if (!list.some(c => c.code === payCountry)) payCountry = 'CH';
+    sel.innerHTML = list.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
+    sel.value = payCountry;
+    const subtotal = cartRappen();
+    const items = cart.reduce((n, i) => n + i.qty, 0);
+    const ship = shippingRappen(payCountry, items, subtotal);
+    document.getElementById('pay-shipping-val').textContent = ship === 0 ? t('pay.free') : formatPrice(ship / 100);
+    document.getElementById('pay-total-val').textContent = formatPrice((subtotal + ship) / 100);
+    document.getElementById('pay-eur-note').style.display = CONFIG.shipping.eu.countries.includes(payCountry) ? '' : 'none';
+    section.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  }
+
+  async function startCheckout() {
+    const btn = document.getElementById('pay-btn');
+    const err = document.getElementById('pay-error');
+    err.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = t('pay.wait');
+    trackInitiateCheckout(cart, cartTotal());
+    try {
+      const lines = cart.map(i => {
+        const l = { productId: i.productId, qty: i.qty };
+        if (i.scentId) Object.assign(l, { scentId: i.scentId, color: i.color || null, avail: i.avail });
+        return l;
+      });
+      const res = await fetch(CONFIG.payments.checkoutUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lines, country: payCountry, lang: currentLang }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url || !data.url.startsWith('https://checkout.stripe.com/')) throw new Error('checkout ' + res.status);
+      try { sessionStorage.setItem('pay_pending', JSON.stringify({ value: cartTotal(), cart })); } catch (e) {}
+      window.location.href = data.url;
+    } catch (e) {
+      err.style.display = '';
+      btn.disabled = false;
+      btn.textContent = t('pay.btn');
+    }
+  }
+
+  // Back from Stripe: ?checkout=success clears the cart (the order email is sent by the server webhook),
+  // ?checkout=cancel keeps it. The page shows no order details.
+  function handleCheckoutReturn() {
+    const params = new URLSearchParams(window.location.search);
+    const state = params.get('checkout');
+    if (state !== 'success' && state !== 'cancel') return;
+    params.delete('checkout');
+    history.replaceState(null, '', window.location.pathname + (params.toString() ? '?' + params : '') + window.location.hash);
+    if (state === 'success') {
+      let pending = null;
+      try { pending = JSON.parse(sessionStorage.getItem('pay_pending') || 'null'); sessionStorage.removeItem('pay_pending'); } catch (e) {}
+      if (pending) trackPurchase(pending.cart, pending.value);
+      cart = [];
+      saveCart();
+      updateCartBadge();
+    }
+    openCart();
+    const box = document.getElementById('pay-status');
+    box.textContent = t(state === 'success' ? 'pay.success' : 'pay.cancel');
+    box.style.display = 'block';
   }
 
   /* ──────────────────────────────────────────────────────────────
@@ -2377,6 +2499,7 @@
     document.getElementById('form-success').style.display = 'none';
     document.getElementById('form-order-no').style.display = 'none';
     document.getElementById('form-error').style.display = 'none';
+    document.getElementById('pay-status').style.display = 'none';
     document.getElementById('request-form').style.display = '';
     const btn = document.querySelector('#request-form .submit-btn');
     btn.disabled = false;
@@ -2793,6 +2916,7 @@
   setLang(initLang);
   checkConsent();
   injectSEO();
+  handleCheckoutReturn();   // after checkConsent: purchase tracking needs analytics loaded
 
   // ── Announcement popup (CONFIG.promo) ──────────────────────────────
   var promoProduct = null; // var: refreshPromoName() is reached from setLang() before this block runs

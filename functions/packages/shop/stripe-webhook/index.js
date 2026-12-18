@@ -36,7 +36,7 @@ async function sendEmail(config, params) {
   if (!res.ok) throw new Error(`emailjs ${res.status}`);
 }
 
-async function main(args) {
+async function handle(args) {
   if ((args.__ow_method || '').toLowerCase() !== 'post') return reply(405, 'method');
   const signature = (args.__ow_headers || {})['stripe-signature'];
   let event;
@@ -55,6 +55,17 @@ async function main(args) {
   // A failed email → 500, so Stripe retries the event (a duplicate email is acceptable)
   await sendEmail(site.CONFIG, orderEmail(session, statusOf(session), site.CONFIG.siteName));
   return reply(200, 'ok');
+}
+
+// Errors are logged without request data (no PII, no keys) and answered with 500;
+// for the webhook that makes Stripe retry the event.
+async function main(args) {
+  try {
+    return await handle(args);
+  } catch (e) {
+    console.error('stripe-webhook failed:', e && e.message);
+    return reply(500, 'error');
+  }
 }
 
 module.exports = { main };

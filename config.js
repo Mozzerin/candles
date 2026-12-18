@@ -23,6 +23,14 @@ const CONFIG = {
   },
   currency:     'CHF',
 
+  // ── Online payment (Stripe Checkout) ───────────────────────────────
+  // enabled: show the "Pay now" block in the cart. Turn on only after the functions component
+  // (functions/, route /api) and its secrets are live on DigitalOcean.
+  payments: {
+    enabled:     false,
+    checkoutUrl: '/api/shop/checkout',
+  },
+
   // ── EmailJS ─────────────────────────────────────────────────────────
   // Sign up at https://www.emailjs.com, then fill in these three values.
   // Step-by-step instructions are in the README below the CONFIG block.
@@ -236,7 +244,34 @@ const CONFIG = {
     silver: { en: 'silver', de: 'Silber', fr: 'argenté', ru: 'серебро' },
     blue:   { en: 'blue',   de: 'Blau',   fr: 'bleu',    ru: 'голубой' },
   },
+
+  // ── Shipping for online payment (Stripe) ─────────────────────────────
+  // One table for the cart AND the payment function (functions/packages/shop/checkout loads this file),
+  // so the price in the cart is always the price on the payment page. Amounts in Rappen (CHF × 100).
+  // Keep in sync with 'shipping.*' texts below, terms.html §5, returns.html, llms.txt, JSON-LD in index.html.
+  shipping: {
+    freeFromRappen: 14900,                 // goods subtotal from CHF 149 → free shipping (CH, LI and EU)
+    freeFromItems:  20,                    // 20+ items → free shipping
+    ch: { countries: ['CH', 'LI'], rappen: 800 },
+    eu: {
+      countries: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+                  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'],
+      tiers: [ { maxItems: 3, rappen: 1400 }, { maxItems: 9, rappen: 1700 }, { maxItems: 19, rappen: 2200 } ],
+    },
+  },
 };
+
+// Shipping cost in Rappen for a destination country, total item count and goods subtotal (Rappen).
+// Returns null for a country we do not ship to online.
+function shippingRappen(country, itemCount, subtotalRappen) {
+  const s = CONFIG.shipping;
+  const zone = s.ch.countries.includes(country) ? 'ch' : s.eu.countries.includes(country) ? 'eu' : null;
+  if (!zone) return null;
+  if (subtotalRappen >= s.freeFromRappen || itemCount >= s.freeFromItems) return 0;
+  if (zone === 'ch') return s.ch.rappen;
+  const tier = s.eu.tiers.find(x => itemCount <= x.maxItems);
+  return tier ? tier.rappen : 0;
+}
 
 // ═══════════════════════════════════════════════════════════════════════
 //  UI TRANSLATIONS  —  strings used in buttons, labels, nav, etc.
@@ -327,14 +362,27 @@ const TRANSLATIONS = {
     'flyout.checkout': 'Checkout',
     'flyout.continue': 'Continue Shopping',
     'flyout.another':  '+ Another scent',
-    'shipping.ch':  'Shipping within Switzerland: CHF 8 · free from CHF 200',
-    'shipping.intl':'Shipping to the EU: from €10 · free from €200',
+    'shipping.ch':  'Shipping to Switzerland and Liechtenstein: CHF 8 · free from CHF 149',
+    'shipping.intl':'Shipping to the EU: CHF 14 (1–3 items) · CHF 17 (4–9) · CHF 22 (10–19) · free from CHF 149',
     'shipping.time': 'Dispatch: in stock 2–5 business days · made to order 5–14 days',
     'scent.instock': 'In stock · ships in 2–5 business days',
     'scent.mto':    'Made to order · ships in 5–14 days',
     'stock.left':   '{n} in stock',
     'stock.max':    'Only {n} in stock.',
     'stock.allincart': 'Already in your cart',
+    'pay.title':    'Pay online',
+    'pay.country':  'Delivery country',
+    'pay.shipping': 'Shipping',
+    'pay.free':     'free',
+    'pay.total':    'Total',
+    'pay.eurnote':  'You pay in euros: the amount is converted at the current rate on the payment page.',
+    'pay.methods':  'TWINT, card, Apple Pay, Google Pay, Klarna',
+    'pay.btn':      'Pay now',
+    'pay.wait':     'Opening the payment page…',
+    'pay.error':    'The payment page could not be opened. Please try again or send a request below.',
+    'pay.success':  'Thank you! Your payment was received. We will email you when your order ships.',
+    'pay.cancel':   'Payment cancelled. Your cart is still here.',
+    'pay.or':       'Or send a request without paying now — we will reply by email.',
     'hero.eyebrow':  'Handmade in Switzerland',
     'hero.headline': 'Handmade Crafts & Candles from Switzerland',
     'hero.sub':      'Plaster painting kits and sculptural candles — handcrafted with care. Perfect for birthdays, gifts, and creative moments at home.',
@@ -451,14 +499,27 @@ const TRANSLATIONS = {
     'flyout.checkout': 'Commander',
     'flyout.continue': 'Continuer mes achats',
     'flyout.another':  '+ Autre parfum',
-    'shipping.ch':  'Livraison en Suisse : CHF 8 · offerte dès CHF 200',
-    'shipping.intl':'Livraison dans l\'UE : dès 10 € · offerte dès 200 €',
+    'shipping.ch':  'Livraison en Suisse et au Liechtenstein : CHF 8 · offerte dès CHF 149',
+    'shipping.intl':'Livraison dans l\'UE : CHF 14 (1–3 articles) · CHF 17 (4–9) · CHF 22 (10–19) · offerte dès CHF 149',
     'shipping.time': 'Expédition : en stock 2–5 jours ouvrables · sur commande 5–14 jours',
     'scent.instock': 'En stock · expédié sous 2–5 jours ouvrables',
     'scent.mto':    'Sur commande · expédié sous 5–14 jours',
     'stock.left':   '{n} en stock',
     'stock.max':    'Seulement {n} en stock.',
     'stock.allincart': 'Déjà dans votre panier',
+    'pay.title':    'Payer en ligne',
+    'pay.country':  'Pays de livraison',
+    'pay.shipping': 'Livraison',
+    'pay.free':     'offerte',
+    'pay.total':    'Total',
+    'pay.eurnote':  'Vous payez en euros : le montant est converti au taux du jour sur la page de paiement.',
+    'pay.methods':  'TWINT, carte, Apple Pay, Google Pay, Klarna',
+    'pay.btn':      'Payer maintenant',
+    'pay.wait':     'Ouverture de la page de paiement…',
+    'pay.error':    'Impossible d\'ouvrir la page de paiement. Réessayez ou envoyez une demande ci-dessous.',
+    'pay.success':  'Merci ! Votre paiement a bien été reçu. Nous vous écrirons à l\'expédition de la commande.',
+    'pay.cancel':   'Paiement annulé. Votre panier est conservé.',
+    'pay.or':       'Ou envoyez une demande sans payer maintenant — nous vous répondrons par e-mail.',
     'hero.eyebrow':  'Fait main en Suisse',
     'hero.headline': 'Créations artisanales & bougies de Suisse',
     'hero.sub':      'Kits de peinture en plâtre et bougies sculptées — faits à la main avec soin. Parfaits pour les anniversaires, les cadeaux et les moments créatifs.',
@@ -575,14 +636,27 @@ const TRANSLATIONS = {
     'flyout.checkout': 'Zur Kasse',
     'flyout.continue': 'Weiter einkaufen',
     'flyout.another':  '+ Anderer Duft',
-    'shipping.ch':  'Versand innerhalb der Schweiz: CHF 8 · ab CHF 200 kostenlos',
-    'shipping.intl':'Versand in die EU: ab €10 · ab €200 kostenlos',
+    'shipping.ch':  'Versand in die Schweiz und nach Liechtenstein: CHF 8 · ab CHF 149 kostenlos',
+    'shipping.intl':'Versand in die EU: CHF 14 (1–3 Artikel) · CHF 17 (4–9) · CHF 22 (10–19) · ab CHF 149 kostenlos',
     'shipping.time': 'Versand: ab Lager 2–5 Werktage · auf Bestellung 5–14 Tage',
     'scent.instock': 'Auf Lager · Versand in 2–5 Werktagen',
     'scent.mto':    'Auf Bestellung · Versand in 5–14 Tagen',
     'stock.left':   '{n} auf Lager',
     'stock.max':    'Nur noch {n} auf Lager.',
     'stock.allincart': 'Bereits im Warenkorb',
+    'pay.title':    'Online bezahlen',
+    'pay.country':  'Lieferland',
+    'pay.shipping': 'Versand',
+    'pay.free':     'kostenlos',
+    'pay.total':    'Total',
+    'pay.eurnote':  'Sie bezahlen in Euro: Der Betrag wird auf der Zahlungsseite zum aktuellen Kurs umgerechnet.',
+    'pay.methods':  'TWINT, Karte, Apple Pay, Google Pay, Klarna',
+    'pay.btn':      'Jetzt bezahlen',
+    'pay.wait':     'Zahlungsseite wird geöffnet…',
+    'pay.error':    'Die Zahlungsseite konnte nicht geöffnet werden. Bitte erneut versuchen oder unten eine Anfrage senden.',
+    'pay.success':  'Vielen Dank! Ihre Zahlung ist eingegangen. Wir schreiben Ihnen, sobald die Bestellung versandt wird.',
+    'pay.cancel':   'Zahlung abgebrochen. Ihr Warenkorb bleibt erhalten.',
+    'pay.or':       'Oder senden Sie eine Anfrage, ohne jetzt zu bezahlen — wir antworten per E-Mail.',
     'hero.eyebrow':  'Handgemacht in der Schweiz',
     'hero.headline': 'Handgemachte Kreationen & Kerzen aus der Schweiz',
     'hero.sub':      'Gipsmalerei-Sets und skulpturale Kerzen — liebevoll von Hand gefertigt. Perfekt für Geburtstage, Geschenke und kreative Momente zu Hause.',
@@ -699,14 +773,27 @@ const TRANSLATIONS = {
     'flyout.checkout': 'Оформить заказ',
     'flyout.continue': 'Продолжить покупки',
     'flyout.another':  '+ Другой аромат',
-    'shipping.ch':  'Доставка по Швейцарии: CHF 8 · бесплатно от CHF 200',
-    'shipping.intl':'Доставка в ЕС: от €10 · бесплатно от €200',
+    'shipping.ch':  'Доставка по Швейцарии и в Лихтенштейн: CHF 8 · бесплатно от CHF 149',
+    'shipping.intl':'Доставка в ЕС: CHF 14 (1–3 шт.) · CHF 17 (4–9) · CHF 22 (10–19) · бесплатно от CHF 149',
     'shipping.time': 'Отправка: в наличии 2–5 рабочих дней · под заказ 5–14 дней',
     'scent.instock': 'В наличии · отправка за 2–5 рабочих дней',
     'scent.mto':    'Под заказ · отправка за 5–14 дней',
     'stock.left':   'в наличии: {n}',
     'stock.max':    'В наличии только {n} шт.',
     'stock.allincart': 'Уже в корзине',
+    'pay.title':    'Оплатить онлайн',
+    'pay.country':  'Страна доставки',
+    'pay.shipping': 'Доставка',
+    'pay.free':     'бесплатно',
+    'pay.total':    'Итого к оплате',
+    'pay.eurnote':  'Оплата в евро: сумма пересчитывается по текущему курсу на странице оплаты.',
+    'pay.methods':  'TWINT, карта, Apple Pay, Google Pay, Klarna',
+    'pay.btn':      'Оплатить',
+    'pay.wait':     'Открываем страницу оплаты…',
+    'pay.error':    'Не удалось открыть страницу оплаты. Попробуйте ещё раз или отправьте заявку ниже.',
+    'pay.success':  'Спасибо! Оплата получена. Мы напишем вам, когда заказ будет отправлен.',
+    'pay.cancel':   'Оплата отменена. Корзина сохранена.',
+    'pay.or':       'Или отправьте заявку без оплаты сейчас — мы ответим по электронной почте.',
     'hero.eyebrow':  'Ручная работа в Швейцарии',
     'hero.headline': 'Ручная работа из Швейцарии — наборы и свечи',
     'hero.sub':      'Наборы для росписи гипса и скульптурные свечи ручной работы. Идеально для дней рождений, подарков и творческих вечеров дома.',
