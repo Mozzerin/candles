@@ -1,0 +1,25 @@
+# DigitalOcean Functions (App Platform "functions" component, route /api).
+# Served as https://emmas-lab.ch/api/shop/checkout and https://emmas-lab.ch/api/shop/stripe-webhook
+# Secrets are encrypted env vars on the App Platform component, set by the owner — never commit them.
+packages:
+  - name: shop
+    environment:
+      SITE_ORIGIN: https://emmas-lab.ch
+    functions:
+      - name: checkout
+        runtime: nodejs:18
+        web: raw
+        limits:
+          timeout: 15000
+          memory: 256
+        environment:
+          STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      - name: stripe-webhook
+        runtime: nodejs:18
+        web: raw
+        limits:
+          timeout: 15000
+          memory: 256
+        environment:
+          STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+          EMAILJS_PRIVATE_KEY: ${EMAILJS_PRIVATE_KEY}

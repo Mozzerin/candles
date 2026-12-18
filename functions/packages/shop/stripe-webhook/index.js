@@ -1,0 +1,60 @@
+'use strict';
+// POST /api/shop/stripe-webhook — Stripe events about Checkout sessions.
+// The signature is checked on the raw body (web: raw); anything unsigned gets 400 and no email.
+// The order email goes to the owner through the EmailJS REST API (same template as the request form).
+const Stripe = require('stripe');
+const { loadSite } = require('./site');
+const { orderEmail } = require('./email');
+
+const STATUS_BY_EVENT = {
+  'checkout.session.completed': s => (s.payment_status === 'paid' ? 'PAID' : 'PAYMENT PENDING'),
+  'checkout.session.async_payment_succeeded': () => 'PAID',
+  'checkout.session.async_payment_failed': () => 'PAYMENT FAILED',
+};
+
+function reply(statusCode, text) {
+  return { statusCode, headers: { 'Content-Type': 'text/plain' }, body: text };
+}
+
+function rawBody(args) {
+  const b = args.__ow_body || '';
+  return b.trimStart().startsWith('{') ? b : Buffer.from(b, 'base64').toString('utf8');
+}
+
+async function sendEmail(config, params) {
+  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: config.emailjs.serviceId,
+      template_id: config.emailjs.templateId,
+      user_id: config.emailjs.publicKey,
+      accessToken: process.env.EMAILJS_PRIVATE_KEY,
+      template_params: params,
+    }),
+  });
+  if (!res.ok) throw new Error(`emailjs ${res.status}`);
+}
+
+async function main(args) {
+  if ((args.__ow_method || '').toLowerCase() !== 'post') return reply(405, 'method');
+  const signature = (args.__ow_headers || {})['stripe-signature'];
+  let event;
+  try {
+    // constructEvent only needs the signing secret; no API key is used here
+    event = Stripe.webhooks.constructEvent(rawBody(args), signature, process.env.STRIPE_WEBHOOK_SECRET);
+  } catch (e) {
+    return reply(400, 'bad signature');
+  }
+
+  const statusOf = STATUS_BY_EVENT[event.type];
+  if (!statusOf) return reply(200, 'ignored');
+  const session = event.data.object;
+
+  const site = await loadSite();
+  // A failed email → 500, so Stripe retries the event (a duplicate email is acceptable)
+  await sendEmail(site.CONFIG, orderEmail(session, statusOf(session), site.CONFIG.siteName));
+  return reply(200, 'ok');
+}
+
+module.exports = { main };

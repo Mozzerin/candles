@@ -1,0 +1,9 @@
+{
+  "name": "shop-stripe-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "stripe": "^17.7.0"
+  }
+}
