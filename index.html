@@ -416,6 +416,14 @@
     }
     .cart-subtotal-label { font-weight: 600; }
 
+    /* ── Shipping rates in the cart ──────────────────────────── */
+    .ship-info { padding: 0.75rem 1.5rem 0.9rem; border-top: 1px solid var(--color-border); font-size: 0.8rem; color: #555; }
+    .ship-h { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); margin: 0.75rem 0 0.25rem; }
+    .ship-h:first-child { margin-top: 0; }
+    .ship-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.12rem 0; }
+    .ship-row span:last-child { white-space: nowrap; color: var(--color-text); }
+    .ship-free { margin-top: 0.3rem; font-weight: 600; color: var(--color-accent); }
+
     /* ── Online payment ──────────────────────────────────────── */
     .pay-section { padding: 1rem 1.5rem 1.25rem; border-top: 2px solid var(--color-text); }
     .pay-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.2rem 0; }
@@ -1545,11 +1553,8 @@
       </div>
 
       <!-- Shipping info -->
-      <div id="cart-shipping-info" style="display:none;padding:0.75rem 1.5rem;font-size:0.8rem;color:#555;border-top:1px solid var(--color-border);line-height:1.6;">
-        <div data-i18n="shipping.ch">Shipping within Switzerland: CHF 8 · free from CHF 200</div>
-        <div data-i18n="shipping.intl">Shipping to the EU: from €10 · free from €200</div>
-        <div data-i18n="shipping.time">Dispatch: in stock 2–5 business days · made to order 5–14 days</div>
-      </div>
+      <!-- Rates and times come from CONFIG.shipping + 'ship.*' texts (renderShippingInfo) -->
+      <div id="cart-shipping-info" class="ship-info" style="display:none;"></div>
 
       <!-- Online payment (Stripe Checkout via /api/shop/checkout; shown when CONFIG.payments.enabled) -->
       <div class="pay-section" id="pay-section" style="display:none;">
@@ -1640,7 +1645,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261218b"></script>
+<script src="config.js?v=20261218c"></script>
 <script src="products.js?v=20261214a"></script>
 <script src="analytics.js?v=20261213a"></script>
 <script>
@@ -2385,6 +2390,7 @@
     }).join('');
 
     totalVal.textContent = formatPrice(cartTotal());
+    renderShippingInfo();
     renderPay();
 
     // Re-apply i18n to form section
@@ -2417,6 +2423,25 @@
       const p = PRODUCTS.find(x => x.id === item.productId);
       return sum + (p ? Math.round(p.price * 100) * item.qty : 0);
     }, 0);
+  }
+
+  function renderShippingInfo() {
+    const s = CONFIG.shipping;
+    const chf = r => 'CHF ' + (r % 100 ? (r / 100).toFixed(2) : r / 100);
+    const row = (a, b) => `<div class="ship-row"><span>${a}</span><span>${b}</span></div>`;
+    let from = 1;
+    const eu = s.eu.tiers.map(tier => {
+      const r = row(t('ship.eu').replace('{n}', `${from}–${tier.maxItems}`), chf(tier.rappen));
+      from = tier.maxItems + 1;
+      return r;
+    }).join('');
+    document.getElementById('cart-shipping-info').innerHTML =
+      `<div class="ship-h">${t('ship.title')}</div>` +
+      row(t('ship.chli'), chf(s.ch.rappen)) + eu +
+      `<div class="ship-free">${t('ship.free').replace('{x}', s.freeFromRappen / 100)}</div>` +
+      `<div class="ship-h">${t('ship.dispatch')}</div>` +
+      row(t('ship.instock'), t('ship.instock.days')) +
+      row(t('ship.mto'), t('ship.mto.days'));
   }
 
   function renderPay() {
