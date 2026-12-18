@@ -3,7 +3,7 @@
 // Nothing from the browser is trusted except ids and quantities; all amounts are in Rappen.
 
 const LANGS = ['en', 'de', 'fr', 'ru'];
-const MAX_LINES = 30;
+const MAX_LINES = 20;   // Stripe allows 50 metadata keys: 6 + 2 per line (owner line + customer line)
 const MAX_QTY = 50;
 const BODY_KEYS = new Set(['lines', 'country', 'lang']);
 const LINE_KEYS = new Set(['productId', 'qty', 'scentId', 'color', 'avail']);
@@ -90,4 +90,9 @@ function emailLine(o, site) {
   return `• ${p.translations.en.name}${variant} × ${o.qty} = ${chf(rappen(p.price) * o.qty)}`;
 }
 
-module.exports = { priceCart, variantLabel, emailLine, CartError, rappen, MAX_LINES };
+// Compact line for the customer's email: productId|scentId|color|avail|qty|unit Rappen
+function customerLine(o) {
+  return [o.p.id, o.scentId || '', o.color || '', o.avail || '', o.qty, rappen(o.p.price)].join('|');
+}
+
+module.exports = { priceCart, variantLabel, emailLine, customerLine, CartError, rappen, MAX_LINES };

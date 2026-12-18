@@ -5,7 +5,7 @@
 const crypto = require('crypto');
 const Stripe = require('stripe');
 const { loadSite } = require('./site');
-const { priceCart, variantLabel, emailLine, CartError, rappen } = require('./cart');
+const { priceCart, variantLabel, emailLine, customerLine, CartError, rappen } = require('./cart');
 
 const MAX_BODY = 20000;
 
@@ -54,7 +54,11 @@ async function handle(args) {
     subtotal_chf: (cart.subtotal / 100).toFixed(2),
     shipping_chf: (cart.shipping / 100).toFixed(2),
   };
-  cart.lines.forEach((o, i) => { metadata[`l${String(i + 1).padStart(2, '0')}`] = emailLine(o, site).slice(0, 500); });
+  cart.lines.forEach((o, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    metadata[`l${n}`] = emailLine(o, site).slice(0, 500);   // owner's email (English)
+    metadata[`c${n}`] = customerLine(o);                    // customer's email (their language)
+  });
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const session = await stripe.checkout.sessions.create({

@@ -4,7 +4,7 @@
 // The order email goes to the owner through the EmailJS REST API (same template as the request form).
 const Stripe = require('stripe');
 const { loadSite } = require('./site');
-const { orderEmail } = require('./email');
+const { orderEmail, customerEmail } = require('./email');
 
 const STATUS_BY_EVENT = {
   'checkout.session.completed': s => (s.payment_status === 'paid' ? 'PAID' : 'PAYMENT PENDING'),
@@ -21,13 +21,13 @@ function rawBody(args) {
   return b.trimStart().startsWith('{') ? b : Buffer.from(b, 'base64').toString('utf8');
 }
 
-async function sendEmail(config, params) {
+async function sendEmail(config, templateId, params) {
   const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       service_id: config.emailjs.serviceId,
-      template_id: config.emailjs.templateId,
+      template_id: templateId,
       user_id: config.emailjs.publicKey,
       accessToken: process.env.EMAILJS_PRIVATE_KEY,
       template_params: params,
@@ -52,8 +52,21 @@ async function handle(args) {
   const session = event.data.object;
 
   const site = await loadSite();
-  // A failed email → 500, so Stripe retries the event (a duplicate email is acceptable)
-  await sendEmail(site.CONFIG, orderEmail(session, statusOf(session), site.CONFIG.siteName));
+  const status = statusOf(session);
+  // A failed owner email → 500, so Stripe retries the event (a duplicate email is acceptable)
+  await sendEmail(site.CONFIG, site.CONFIG.emailjs.templateId, orderEmail(session, status, site.CONFIG.siteName));
+
+  // Customer's confirmation with the order number, only once the money is in. A failure here is only
+  // logged: a retry would send the owner's email again, and a bad address would fail on every retry.
+  const tpl = site.CONFIG.emailjs.customerTemplateId;
+  const toCustomer = customerEmail(session, site);
+  if (status === 'PAID' && tpl && toCustomer.to_email) {
+    try {
+      await sendEmail(site.CONFIG, tpl, toCustomer);
+    } catch (e) {
+      console.error('customer email failed:', e && e.message);
+    }
+  }
   return reply(200, 'ok');
 }
 

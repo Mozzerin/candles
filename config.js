@@ -38,6 +38,8 @@ const CONFIG = {
     publicKey:  '0pKmMcMTtl03C24h7',
     serviceId:  'service_9t5cdzj',
     templateId: 'template_32nxytd',
+    // Customer's order confirmation, sent by functions/…/stripe-webhook after a paid order (body comes from the function)
+    customerTemplateId: 'template_customer_order',
   },
 
   // SEO — used in <title>, meta description, og:image etc.

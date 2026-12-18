@@ -76,7 +76,7 @@ test('rejects malformed or unexpected input', () => {
   rejects({ ...ok, lang: 'it' });
   rejects({ ...ok, country: 'US' });
   rejects({ ...ok, lines: [] });
-  rejects({ ...ok, lines: Array.from({ length: 31 }, () => ({ productId: kit.id, qty: 1 })) });
+  rejects({ ...ok, lines: Array.from({ length: 21 }, () => ({ productId: kit.id, qty: 1 })) });
   for (const qty of [0, 51, 1.5, '2', -1]) rejects({ ...ok, lines: [{ productId: kit.id, qty }] });
   rejects({ ...ok, lines: [{ productId: 'nope', qty: 1 }] });
   rejects({ ...ok, lines: [{ productId: kit.id, qty: 1, scentId: CONFIG.candleScents[0].id }] }); // kit has no scent
@@ -126,4 +126,25 @@ test('webhook rejects a body that is not signed with the secret', async () => {
 test('the site loader is the same file in both functions', () => {
   assert.equal(fs.readFileSync(path.join(SHOP, 'checkout', 'site.js'), 'utf8'),
                fs.readFileSync(path.join(SHOP, 'stripe-webhook', 'site.js'), 'utf8'));
+});
+
+test('customer email: order number, items in the customer language, EUR when paid in EUR', () => {
+  const { customerEmail } = require(path.join(SHOP, 'stripe-webhook', 'email.js'));
+  const { customerLine } = require(path.join(SHOP, 'checkout', 'cart.js'));
+  const o = { p: mtoCandle, qty: 2, scentId: CONFIG.madeToOrderScents[0], color: null, avail: 'mto' };
+  const session = {
+    amount_total: 9800, currency: 'chf',
+    presentment_details: { presentment_amount: 10400, presentment_currency: 'eur' },
+    customer_details: { email: 'a@b.c', name: 'Anna Muster' },
+    collected_information: { shipping_details: { name: 'Anna Muster', address: { line1: 'Str 1', postal_code: '10115', city: 'Berlin', country: 'DE' } } },
+    metadata: { order_no: '654321', lang: 'de', shipping_chf: '0.00', c01: customerLine(o) },
+  };
+  const e = customerEmail(session, site);
+  assert.equal(e.to_email, 'a@b.c');
+  assert.match(e.subject, /#654321/);
+  assert.match(e.message, /Hallo Anna,/);
+  assert.match(e.message, new RegExp(mtoCandle.translations.de.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(e.message, /Auf Bestellung/);
+  assert.match(e.message, /Versand: kostenlos/);
+  assert.match(e.message, /belastet EUR 104\.00/);
 });
