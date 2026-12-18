@@ -1654,7 +1654,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261218e"></script>
+<script src="config.js?v=20261218f"></script>
 <script src="products.js?v=20261214a"></script>
 <script src="analytics.js?v=20261213a"></script>
 <script>
@@ -2255,7 +2255,7 @@
     scentEl.style.display = scentLabel ? '' : 'none';
     document.getElementById('flyout-another').style.display = p.category === 'candle' ? '' : 'none';
     const name = (p.translations[currentLang] || p.translations.en).name;
-    document.getElementById('flyout-img').src   = p.images ? p.images[0] : p.image;
+    document.getElementById('flyout-img').src   = encodeURI((p.images || []).find(x => !isVideo(x)) || p.image || '');
     document.getElementById('flyout-name').textContent  = name;
     document.getElementById('flyout-price').textContent = formatPrice(p.price);
     document.getElementById('cart-flyout').classList.add('show');
@@ -2381,7 +2381,7 @@
       return `
         <div class="cart-item">
           <div class="cart-item-img">
-            <img src="${product.images ? product.images[0] : product.image}" alt="${name}" loading="lazy">
+            <img src="${encodeURI((product.images || []).find(x => !isVideo(x)) || product.image || '')}" alt="${name}" loading="lazy">
           </div>
           <div class="cart-item-info">
             <div class="cart-item-name">${name}</div>
