@@ -148,3 +148,12 @@ test('customer email: order number, items in the customer language, EUR when pai
   assert.match(e.message, /Versand: kostenlos/);
   assert.match(e.message, /belastet EUR 104\.00/);
 });
+
+test('checkout accepts the site with and without www, rejects other origins', async () => {
+  process.env.SITE_ORIGIN = 'https://emmas-lab.ch';
+  const { main } = require(path.join(SHOP, 'checkout', 'index.js'));
+  const call = o => main({ __ow_method: 'post', __ow_headers: { origin: o }, __ow_body: 'not json' });
+  assert.equal((await call('https://evil.example')).statusCode, 403);
+  assert.equal((await call('https://www.emmas-lab.ch')).statusCode, 400);   // passed the origin check, then bad JSON
+  assert.equal((await call('https://emmas-lab.ch')).statusCode, 400);
+});

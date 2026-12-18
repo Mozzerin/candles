@@ -27,8 +27,9 @@ async function handle(args) {
   const origin = process.env.SITE_ORIGIN;
   const headers = args.__ow_headers || {};
   if ((args.__ow_method || '').toLowerCase() !== 'post') return reply(405, { error: 'method' });
-  // Only our own pages may start a payment
-  if (headers.origin && headers.origin !== origin) return reply(403, { error: 'origin' });
+  // Only our own pages may start a payment (the site is served on both emmas-lab.ch and www.emmas-lab.ch)
+  const allowed = [origin, origin.replace('://', '://www.')];
+  if (headers.origin && !allowed.includes(headers.origin)) return reply(403, { error: 'origin' });
 
   const raw = rawBody(args);
   if (raw.length > MAX_BODY) return reply(413, { error: 'too_large' });
