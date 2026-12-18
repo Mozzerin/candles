@@ -27,7 +27,7 @@ const CONFIG = {
   // enabled: show the "Pay now" block in the cart. Turn on only after the functions component
   // (functions/, route /api) and its secrets are live on DigitalOcean.
   payments: {
-    enabled:     false,
+    enabled:     true,
     checkoutUrl: '/api/shop/checkout',
   },
 
