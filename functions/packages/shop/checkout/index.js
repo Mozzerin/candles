@@ -30,6 +30,7 @@ async function handle(args) {
   // Only our own pages may start a payment (the site is served on both emmas-lab.ch and www.emmas-lab.ch)
   const allowed = [origin, origin.replace('://', '://www.')];
   if (headers.origin && !allowed.includes(headers.origin)) return reply(403, { error: 'origin' });
+  const returnTo = allowed.includes(headers.origin) ? headers.origin : origin;
 
   const raw = rawBody(args);
   if (raw.length > MAX_BODY) return reply(413, { error: 'too_large' });
@@ -89,8 +90,9 @@ async function handle(args) {
     phone_number_collection: { enabled: true },
     metadata,
     payment_intent_data: { description: `${site.CONFIG.siteName} order #${orderNo}`, metadata: { order_no: orderNo } },
-    success_url: `${origin}/?checkout=success&lang=${cart.lang}`,
-    cancel_url: `${origin}/?checkout=cancel&lang=${cart.lang}`,
+    // back to the same host the customer started on: the cart lives in that host's localStorage
+    success_url: `${returnTo}/?checkout=success&lang=${cart.lang}`,
+    cancel_url: `${returnTo}/?checkout=cancel&lang=${cart.lang}`,
   });
   return reply(200, { url: session.url });
 }
