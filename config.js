@@ -9,6 +9,7 @@ const CONFIG = {
   phone:        '+41 78 256 29 52',
   whatsapp:     '41782562952',
   instagram:    'emmas_lab_candle',
+  facebook:     'https://www.facebook.com/profile.php?id=61594533425502',
   etsy:         'https://www.etsy.com/shop/EmmasLabCandle',
 
   // ── Announcement popup on the home page ──────────────────────────
