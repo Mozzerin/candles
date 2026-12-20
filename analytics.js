@@ -4,7 +4,7 @@
    Meta: Meta Business → Events Manager → Pixel → Pixel ID
 ──────────────────────────────────────────────────────────────────────────── */
 const GA4_ID        = 'G-FS5JXS3RQ8';
-const META_PIXEL_ID = '1389010873396233';
+const META_PIXEL_ID = '1204494222015203';
 const GOOGLE_ADS_ID = 'AW-18465817528';
 
 let analyticsLoaded = false;
