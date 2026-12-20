@@ -1343,7 +1343,7 @@ A gift for anyone who loves frogs, fairy tales or simply something special.
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 12 × 8 cm
 • Soy wax: 70 g, burn time approx. 14 hours
 • Every piece is one of a kind, small variations are part of its charm`,
@@ -1359,7 +1359,7 @@ Un cadeau pour tous ceux qui aiment les grenouilles, les contes ou simplement le
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 12 × 8 cm
 • Cire de soja : 70 g, durée de combustion env. 14 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
@@ -1375,7 +1375,7 @@ Ein Geschenk für alle, die Frösche, Märchen oder einfach etwas Besonderes lie
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 12 × 8 cm
 • Sojawachs: 70 g, Brenndauer ca. 14 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
@@ -1391,7 +1391,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 12 × 8 см
 • Соевый воск: 70 г, время горения около 14 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
@@ -1423,7 +1423,7 @@ Perfect for Halloween, for autumn and for anyone who likes a bit of humour on th
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 12 × 10 cm
 • Every piece is one of a kind, small variations are part of its charm`,
       },
@@ -1438,7 +1438,7 @@ Idéale pour Halloween, pour l'automne et pour tous ceux qui aiment l'humour sur
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 12 × 10 cm
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
@@ -1453,7 +1453,7 @@ Passt zu Halloween, zum Herbst und zu allen, die Humor im Regal mögen.
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 12 × 10 cm
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
@@ -1468,7 +1468,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 12 × 10 см
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
@@ -1502,7 +1502,7 @@ Lovely for Halloween, the autumn table or as a little gift.
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • The hat lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 10 × 11 cm
 • Every piece is one of a kind, small variations are part of its charm`,
       },
@@ -1517,7 +1517,7 @@ Parfaite pour Halloween, la table d'automne ou comme petit cadeau.
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • Le chapeau s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 10 × 11 cm
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
@@ -1532,7 +1532,7 @@ Schön zu Halloween, für den Herbsttisch oder als Mitbringsel.
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Hut als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 10 × 11 cm
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
@@ -1547,7 +1547,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Шляпа снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 10 × 11 см
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
@@ -1594,7 +1594,7 @@ GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
 • Colours: silver, red, gold
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 10 × 12 cm
 • Soy wax: 153 g, burn time approx. 30 hours
 • Every piece is one of a kind, small variations are part of its charm`,
@@ -1611,7 +1611,7 @@ BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
 • Couleurs : argent, rouge, or
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 10 × 12 cm
 • Cire de soja : 153 g, durée de combustion env. 30 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
@@ -1628,7 +1628,7 @@ GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
 • Farben: Silber, Rot, Gold
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 10 × 12 cm
 • Sojawachs: 153 g, Brenndauer ca. 30 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
@@ -1645,7 +1645,7 @@ GUT ZU WISSEN
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
 • Цвета: серебряный, красный, золотой
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 10 × 12 см
 • Соевый воск: 153 г, время горения около 30 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
@@ -1687,7 +1687,7 @@ GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
 • Colours: blue, gold
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 7 × 8 cm
 • Soy wax: 40 g, burn time approx. 8 hours
 • Every piece is one of a kind, small variations are part of its charm`,
@@ -1704,7 +1704,7 @@ BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
 • Couleurs : bleu, or
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 7 × 8 cm
 • Cire de soja : 40 g, durée de combustion env. 8 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
@@ -1721,7 +1721,7 @@ GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
 • Farben: Blau, Gold
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 7 × 8 cm
 • Sojawachs: 40 g, Brenndauer ca. 8 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
@@ -1738,7 +1738,7 @@ GUT ZU WISSEN
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
 • Цвета: синий, золотой
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 7 × 8 см
 • Соевый воск: 40 г, время горения около 8 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
@@ -1772,7 +1772,7 @@ For anyone who loves The Nutcracker, ballet or unusual Christmas decor.
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 15 × 20 cm
 • Soy wax: 120 g, burn time approx. 24 hours
 • Every piece is one of a kind, small variations are part of its charm`,
@@ -1788,7 +1788,7 @@ Pour tous ceux qui aiment Casse-Noisette, le ballet ou les décorations de Noël
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 15 × 20 cm
 • Cire de soja : 120 g, durée de combustion env. 24 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
@@ -1804,7 +1804,7 @@ Für alle, die den Nussknacker, das Ballett oder aussergewöhnliche Weihnachtsde
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 15 × 20 cm
 • Sojawachs: 120 g, Brenndauer ca. 24 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
@@ -1820,7 +1820,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 15 × 20 см
 • Соевый воск: 120 г, время горения около 24 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
@@ -1860,7 +1860,7 @@ A warm, nostalgic gift for Christmas or a new home.
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 10 × 15 cm
 • Soy wax: 99 g, burn time approx. 20 hours
 • Every piece is one of a kind, small variations are part of its charm`,
@@ -1876,7 +1876,7 @@ Un cadeau chaleureux et nostalgique pour Noël ou une pendaison de crémaillère
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 10 × 15 cm
 • Cire de soja : 99 g, durée de combustion env. 20 heures
 • Chaque pièce est unique, de petites variations font partie de son charme`,
@@ -1892,7 +1892,7 @@ Ein warmes, nostalgisches Geschenk zu Weihnachten oder zum Einzug.
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 10 × 15 cm
 • Sojawachs: 99 g, Brenndauer ca. 20 Std.
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
@@ -1908,7 +1908,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 10 × 15 см
 • Соевый воск: 99 г, время горения около 20 часов
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
@@ -1939,7 +1939,7 @@ A small gift for a birthday, for Easter or just because.
 GOOD TO KNOW
 • Plaster figure, hand-cast and hand-painted in Switzerland
 • Top part lifts off as a lid
-• Soy wax candle, scent of your choice (see below)
+• Soy wax candle, scent of your choice (see above)
 • Size: approx. 6 × 9 cm
 • Every piece is one of a kind, small variations are part of its charm`,
       },
@@ -1954,7 +1954,7 @@ Un petit cadeau pour un anniversaire, pour Pâques ou simplement pour faire plai
 BON À SAVOIR
 • Figurine en plâtre, coulée et peinte à la main en Suisse
 • La partie supérieure s'enlève comme un couvercle
-• Bougie en cire de soja, parfum au choix (voir ci-dessous)
+• Bougie en cire de soja, parfum au choix (voir ci-dessus)
 • Taille : env. 6 × 9 cm
 • Chaque pièce est unique, de petites variations font partie de son charme`,
       },
@@ -1969,7 +1969,7 @@ Ein kleines Geschenk zum Geburtstag, zu Ostern oder einfach so.
 GUT ZU WISSEN
 • Gipsfigur, von Hand gegossen und bemalt in der Schweiz
 • Oberer Teil als abnehmbarer Deckel
-• Kerze aus Sojawachs, Duft nach Wahl (siehe unten)
+• Kerze aus Sojawachs, Duft nach Wahl (siehe oben)
 • Grösse: ca. 6 × 9 cm
 • Jedes Stück ist ein Unikat, kleine Abweichungen gehören dazu`,
       },
@@ -1984,7 +1984,7 @@ GUT ZU WISSEN
 ПОЛЕЗНО ЗНАТЬ
 • Гипсовая фигурка, отлита и расписана вручную в Швейцарии
 • Верхняя часть снимается как крышка
-• Свеча из соевого воска, аромат на выбор (см. ниже)
+• Свеча из соевого воска, аромат на выбор (см. выше)
 • Размер: ок. 6 × 9 см
 • Каждая фигурка уникальна, небольшие отличия неизбежны`,
       },
