@@ -423,6 +423,7 @@
     .ship-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.12rem 0; }
     .ship-row span:last-child { white-space: nowrap; color: var(--color-text); }
     .ship-free { margin-top: 0.3rem; font-weight: 600; color: var(--color-accent); }
+    .ship-holiday { margin: 0.25rem 0 0.5rem; padding: 0.6rem 0.75rem; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 0.8rem; line-height: 1.5; }
 
     /* ── Online payment ──────────────────────────────────────── */
     .pay-section { padding: 1rem 1.5rem 1.25rem; border-top: 2px solid var(--color-text); }
@@ -1676,7 +1677,7 @@
 
 <!-- ═══════════════════════════════════════ SCRIPTS ══════════════════════════════ -->
 <!-- ?v= bumps the CDN cache key: change the value whenever config.js or products.js change -->
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261224a"></script>
 <script src="products.js?v=20261220b"></script>
 <script src="analytics.js?v=20261220a"></script>
 <script>
@@ -2481,7 +2482,11 @@
       from = tier.maxItems + 1;
       return r;
     }).join('');
-    document.getElementById('cart-shipping-info').innerHTML =
+    // Holiday break (CONFIG.holidayBreak): compare today's Swiss date as YYYY-MM-DD strings
+    const hb = CONFIG.holidayBreak;
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
+    const holiday = hb && today >= hb.from && today <= hb.to ? `<div class="ship-holiday">${t('ship.holiday')}</div>` : '';
+    document.getElementById('cart-shipping-info').innerHTML = holiday +
       `<div class="ship-h">${t('ship.title')}</div>` +
       row(t('ship.chli'), chf(s.ch.rappen)) + eu +
       `<div class="ship-free">${t('ship.free').replace('{x}', s.freeFromRappen / 100)}</div>` +

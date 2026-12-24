@@ -252,6 +252,10 @@ const CONFIG = {
   // One table for the cart AND the payment function (functions/packages/shop/checkout loads this file),
   // so the price in the cart is always the price on the payment page. Amounts in Rappen (CHF × 100).
   // Keep in sync with 'shipping.*' texts below, terms.html §5, returns.html, llms.txt, JSON-LD in index.html.
+  // Holiday break notice in the cart: shown from `from` to `to` inclusive (Swiss date), hidden outside.
+  // Dates are also written in the 'ship.holiday' texts below (4 languages): change both together.
+  holidayBreak: { from: '2026-12-28', to: '2027-01-14' },
+
   shipping: {
     freeFromRappen: 14900,                 // goods subtotal from CHF 149 → free shipping (CH, LI and EU)
     freeFromItems:  20,                    // 20+ items → free shipping
@@ -377,6 +381,7 @@ const TRANSLATIONS = {
     'ship.mto': 'Made to order',
     'ship.instock.days': '2–5 business days',
     'ship.mto.days': '5–14 days',
+    'ship.holiday': 'Holiday break: orders placed from 28 December to 14 January will be shipped from 14 January. Made-to-order candles will be started from 14 January.',
     'scent.instock': 'In stock · ships in 2–5 business days',
     'scent.mto':    'Made to order · ships in 5–14 days',
     'stock.left':   '{n} in stock',
@@ -525,6 +530,7 @@ const TRANSLATIONS = {
     'ship.mto': 'Sur commande',
     'ship.instock.days': '2–5 jours ouvrables',
     'ship.mto.days': '5–14 jours',
+    'ship.holiday': 'Pause des fêtes : les commandes passées du 28 décembre au 14 janvier seront expédiées à partir du 14 janvier. Les bougies sur commande seront fabriquées à partir du 14 janvier.',
     'scent.instock': 'En stock · expédié sous 2–5 jours ouvrables',
     'scent.mto':    'Sur commande · expédié sous 5–14 jours',
     'stock.left':   '{n} en stock',
@@ -673,6 +679,7 @@ const TRANSLATIONS = {
     'ship.mto': 'Auf Bestellung',
     'ship.instock.days': '2–5 Werktage',
     'ship.mto.days': '5–14 Tage',
+    'ship.holiday': 'Weihnachtspause: Bestellungen vom 28. Dezember bis 14. Januar versenden wir ab dem 14. Januar. Kerzen auf Bestellung fertigen wir ab dem 14. Januar an.',
     'scent.instock': 'Auf Lager · Versand in 2–5 Werktagen',
     'scent.mto':    'Auf Bestellung · Versand in 5–14 Tagen',
     'stock.left':   '{n} auf Lager',
@@ -821,6 +828,7 @@ const TRANSLATIONS = {
     'ship.mto': 'Под заказ',
     'ship.instock.days': '2–5 рабочих дней',
     'ship.mto.days': '5–14 дней',
+    'ship.holiday': 'Праздничный перерыв: заказы, оформленные с 28 декабря по 14 января, мы отправим начиная с 14 января. Свечи под заказ начнём делать с 14 января.',
     'scent.instock': 'В наличии · отправка за 2–5 рабочих дней',
     'scent.mto':    'Под заказ · отправка за 5–14 дней',
     'stock.left':   'в наличии: {n}',
